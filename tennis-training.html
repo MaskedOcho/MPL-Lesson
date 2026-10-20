@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Tennis &mdash; Training &mdash; MPL Pursuits</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+  /* HERO FEATURE ROW */
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem;margin-top:2.5rem}
+  .feat-item{text-align:center}
+  .feat-item i{font-size:26px;color:var(--gold);margin-bottom:.75rem;display:block}
+  .feat-item h4{font-family:var(--serif);font-size:15px;font-weight:400;color:#EDEBF2;margin-bottom:.35rem}
+  .feat-item p{font-size:11px;color:#b6b2c2;line-height:1.5}
+  @media(max-width:900px){.feat-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:500px){.feat-grid{grid-template-columns:1fr}}
+
+  /* PILLAR CARDS */
+  .pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+  @media(max-width:900px){.pillar-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.pillar-grid{grid-template-columns:1fr}}
+  .pillar-card{background:#fff;border:0.5px solid var(--border);padding:1.75rem;box-shadow:0 2px 10px rgba(20,15,30,.06)}
+  .pillar-card i{font-size:24px;color:var(--gold);margin-bottom:.75rem;display:block}
+  .pillar-card h4{font-family:var(--serif);font-size:18px;font-weight:400;color:#241c30;margin-bottom:.6rem}
+  .pillar-card p{font-size:12px;color:#4a3f57;line-height:1.6}
+
+  /* SESSION STRUCTURE */
+  .session-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+  @media(max-width:768px){.session-grid{grid-template-columns:1fr}}
+  .session-card{background:#fff;border:0.5px solid var(--border);border-top:3px solid var(--purple);padding:1.75rem;box-shadow:0 2px 10px rgba(20,15,30,.06)}
+  .session-num{width:32px;height:32px;border-radius:50%;background:var(--purple);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem}
+  .session-card h4{font-size:16px;color:#241c30;margin-bottom:.5rem;font-family:var(--serif);font-weight:400}
+  .session-card p{font-size:12px;color:#4a3f57;line-height:1.6}
+
+  /* FREE VS PREMIUM */
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2.5rem auto 0;max-width:820px}
+  @media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
+  .compare-card{background:#fff;border:0.5px solid var(--border);padding:2rem;position:relative;box-shadow:0 2px 10px rgba(20,15,30,.06)}
+  .compare-card.featured{border-color:var(--gold)}
+  .compare-badge{position:absolute;top:-1px;right:-1px;background:var(--gold);color:#fff;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px}
+  .compare-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6b6578;margin-bottom:1rem}
+  .compare-card.featured .compare-label{color:var(--gold)}
+  .compare-card ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
+  .compare-card ul li{font-size:13px;color:#332a3d;padding-left:18px;position:relative;line-height:1.5}
+  .compare-card ul li::before{content:'\2713';position:absolute;left:0;color:var(--gold)}
+</style>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/global.css"/>
+<script src="js/global.js" defer></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><img src="https://static.wixstatic.com/media/b7e516_99231caa7062431793f915762ea6c81d~mv2.png/v1/fill/w_96,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MPL%20LOGO%20%20(1).png" alt="MPL Pursuits Logo"/></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="tennis.html" class="active">Tennis</a></li>
+    <li><a href="athlete-development.html">Athlete Development</a></li>
+    <li><a href="college-route.html">College Route</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="coaching.html">Coaching</a></li>
+    <li><a href="shop.html">Shop</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-account" id="navAccount"></div>
+    <button class="nav-mobile-toggle" id="mobileToggle">&#9776;</button>
+  </div>
+</nav>
+
+<div class="page-hero page-hero--center">
+  <div class="page-eyebrow">Tennis</div>
+  <h1 class="page-h">Training with <em>Purpose</em></h1>
+  <p class="page-sub">Practice doesn't make perfect &mdash; purposeful practice does. How to structure your training sessions to build real, transferable game improvements.</p>
+  <div class="feat-grid">
+    <div class="feat-item"><i class="ti ti-target"></i><h4>Structured Sessions</h4><p>Every practice has a clear purpose.</p></div>
+    <div class="feat-item"><i class="ti ti-repeat"></i><h4>Purposeful Reps</h4><p>Quality repetition builds real change.</p></div>
+    <div class="feat-item"><i class="ti ti-trending-up"></i><h4>Progressive Overload</h4><p>Each session builds on the last.</p></div>
+    <div class="feat-item"><i class="ti ti-clipboard-check"></i><h4>Track &amp; Adjust</h4><p>Know what's working and what isn't.</p></div>
+  </div>
+</div>
+
+<div class="lock-cta" id="visitorLockCta">
+  <i class="ti ti-lock-filled"></i>
+  <h3>Create a free account to unlock full access.</h3>
+  <p>You're seeing a preview. Sign up free to unlock this entire page.</p>
+  <div class="lock-cta-btns">
+    <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="btn-orange" target="_blank">Create Free Account</a>
+    <a href="login.html" class="btn-ghost-dark">Log In</a>
+  </div>
+</div>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">The Training Pillars</div>
+    <h2 class="serif-h" style="font-size:36px">Practice with <em>intention.</em></h2>
+    <p class="body-copy" style="margin-top:.75rem;max-width:680px">The difference between players who improve quickly and those who plateau is almost always how they practice &mdash; not how much.</p>
+    <div class="pillar-grid">
+      <div class="pillar-card"><i class="ti ti-target-arrow"></i><h4>Technical Reps</h4><p>Isolated, repeatable drills that build clean mechanics before adding speed or pressure.</p></div>
+      <div class="pillar-card"><i class="ti ti-ball-tennis"></i><h4>Live-Ball Drilling</h4><p>Fed and rally-based drills that bridge the gap between technique and real point play.</p></div>
+      <div class="pillar-card"><i class="ti ti-chess-knight"></i><h4>Point Play &amp; Situations</h4><p>Practice the specific situations that show up in real matches, not just clean rallies.</p></div>
+      <div class="pillar-card"><i class="ti ti-run"></i><h4>Physical Conditioning</h4><p>Footwork, speed, and endurance work integrated directly into on-court sessions.</p></div>
+      <div class="pillar-card"><i class="ti ti-moon"></i><h4>Recovery Between Sessions</h4><p>Give your body and your strokes time to adapt &mdash; improvement happens between sessions too.</p></div>
+      <div class="pillar-card"><i class="ti ti-notebook"></i><h4>Reflection &amp; Notes</h4><p>Track what you worked on and what actually improved to guide your next session.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Structure Your Sessions</div>
+    <h2 class="serif-h" style="font-size:36px">A simple framework <em>for every practice.</em></h2>
+    <div class="session-grid">
+      <div class="session-card"><div class="session-num">1</div><h4>Warm-Up &amp; Activation</h4><p>Get your body and strokes ready with movement prep and easy rallying before adding intensity.</p></div>
+      <div class="session-card"><div class="session-num">2</div><h4>Skill Block</h4><p>Focused, purposeful drilling on one or two specific things you're actively trying to improve.</p></div>
+      <div class="session-card"><div class="session-num">3</div><h4>Live Play</h4><p>Apply what you worked on in point play or match situations so it transfers to real games.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="eyebrow" style="color:rgba(255,255,255,.7)">Not Sure What to Work On?</div>
+  <h2>Get a training plan <em style="font-style:italic;color:#fff">built for your game.</em></h2>
+  <p>We'll help you identify what's actually holding your game back and build a session structure to fix it.</p>
+  <a href="https://buy.stripe.com/cNifZj2My9ue1ae9ICa3u0f" class="btn-white" target="_blank">Purchase Now</a>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Free vs. Premium</div>
+    <h2 class="serif-h" style="font-size:36px">What's the <em>difference?</em></h2>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-label">Free Membership</div>
+        <ul>
+          <li>Full access to core educational pages</li>
+          <li>Weekly newsletter</li>
+          <li>Blog access</li>
+        </ul>
+        <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="btn-orange" target="_blank">Join Free</a>
+      </div>
+      <div class="compare-card featured">
+        <div class="compare-badge">Premium</div>
+        <div class="compare-label">Performance Athlete</div>
+        <ul>
+          <li>Structured training programs</li>
+          <li>Drill library &amp; session plans</li>
+          <li>Progress tracking tools</li>
+          <li>Discounted 1-on-1 coaching</li>
+        </ul>
+        <a href="index.html#membership" class="btn-orange">Upgrade to Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="membership-cta">
+  <div class="cta-wrap">
+    <div class="cta-eyebrow">Join MPL Pursuits</div>
+    <h2 class="cta-heading">Ready to <em>unlock everything?</em></h2>
+    <p class="cta-body">Get full access to lesson content, NIL &amp; transfer guidance, the resource library, coaching systems, and more. Start free or go all in.</p>
+    <div class="pricing-row">
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Free</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-desc">Full access to core educational pages</div>
+        <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="pricing-btn-ghost" target="_blank">Create Free Account</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Performance Athlete</div>
+        <div class="pricing-price">$80<span>/mo</span></div>
+        <div class="pricing-desc">Full subpages & tools &mdash; 5% off lessons</div>
+        <a href="https://buy.stripe.com/6oU4gB0Eq8qacSW1c6a3u09" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card pricing-featured">
+        <div class="pricing-badge">Most Popular &middot; Limited Time</div>
+        <div class="pricing-tier-label">Elite Athlete</div>
+        <div class="pricing-price">$150<span>/mo</span></div>
+        <div class="pricing-desc">Complete support system &mdash; 10% off lessons</div>
+        <a href="https://buy.stripe.com/aFa9AVgDobCm2ei2gaa3u08" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-badge">Best Value</div>
+        <div class="pricing-tier-label">Annual Membership</div>
+        <div class="pricing-price"><span style="font-size:15px;text-decoration:line-through;opacity:.45;margin-right:4px">$850</span>$500<span>/yr</span></div>
+        <div class="pricing-desc">Limited time &mdash; regularly $850/yr</div>
+        <a href="https://buy.stripe.com/5kQ5kFbj4ayiaKOcUOa3u0b" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+    </div>
+    <p class="cta-signin">Already a member? <a href="login.html">Log In &rarr;</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><span class="footer-brand">MPL Pursuits</span><p class="footer-tagline">Premium coaching for athletes.<br>Train smarter. Compete harder.<br>Find your college with confidence.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="coaching.html">Coaching</a><a href="college-route.html">College Route</a><a href="shop.html">Shop</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Contact Us</a><a href="#">FAQ</a><a href="#">Privacy Policy</a></div>
+    <div class="footer-col"><h4>Follow</h4><a href="https://www.instagram.com/mary__profit/" target="_blank">Instagram @mary__profit</a><a href="https://www.tiktok.com/@mary.profit" target="_blank">TikTok @mary.profit</a></div>
+  </div>
+  <div class="footer-copy"><p>&copy; 2026 MPL Pursuits LLC. All rights reserved.</p><p style="font-size:11px;color:#8d8a9c">Built for athletes who want more.</p></div>
+</footer>
+<script>document.getElementById('mobileToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open')});</script>
+<script type="module">
+  import { initPage } from './js/auth.js';
+  initPage({ gate: 'visitor' });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

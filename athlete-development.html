@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Athlete Development &mdash; MPL Pursuits</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+  /* QUICK LINKS BAR */
+  .quick-links-bar{display:flex;justify-content:center;gap:0;border-bottom:0.5px solid #4a2b7a;overflow-x:auto;background:#23103f;position:sticky;top:72px;z-index:90}
+  .quick-link{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8d8a9c;text-decoration:none;padding:1rem 1.5rem;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;display:block}
+  .quick-link:hover{color:#EDEBF2;border-bottom-color:var(--gold)}
+
+  /* SUBPAGE DETAIL SECTIONS */
+  .subpage-detail{display:grid;grid-template-columns:auto 1fr;gap:2rem;padding:2.5rem 0;border-bottom:0.5px solid #4a2b7a;align-items:start;scroll-margin-top:140px}
+  .subpage-detail:last-child{border-bottom:none}
+  .subpage-detail-icon{width:60px;height:60px;border-radius:50%;background:rgba(232,98,10,.12);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold);flex-shrink:0}
+  .subpage-detail h3{font-family:var(--serif);font-size:26px;font-weight:300;color:#241c30;margin-bottom:.6rem}
+  .subpage-detail p{font-size:13px;color:#4a3f57;line-height:1.8;margin-bottom:1rem;max-width:620px}
+  .subpage-detail ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:1.5rem}
+  .subpage-detail ul li{font-size:12px;color:#332a3d;padding-left:16px;position:relative}
+  .subpage-detail ul li::before{content:'\2713';position:absolute;left:0;color:var(--gold)}
+  @media(max-width:600px){.subpage-detail{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/global.css"/>
+<script src="js/global.js" defer></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="https://static.wixstatic.com/media/b7e516_99231caa7062431793f915762ea6c81d~mv2.png/v1/fill/w_96,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MPL%20LOGO%20%20(1).png" alt="MPL Pursuits Logo"/>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="tennis.html">Tennis</a></li>
+    <li><a href="athlete-development.html" class="active">Athlete Development</a></li>
+    <li><a href="college-route.html">College Route</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="coaching.html">Coaching</a></li>
+    <li><a href="shop.html">Shop</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-account" id="navAccount"></div>
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle navigation"><i class="ti ti-menu-2"></i></button>
+  </div>
+</nav>
+
+<div class="page-hero page-hero--center">
+  <div class="page-hero-inner">
+    <div class="eyebrow" style="color:#8d8a9c">Athlete Development</div>
+    <h1>Build the <em>Complete</em><br>Athlete.</h1>
+    <p class="page-hero-sub">Coaching, fitness, nutrition, mental performance, and specialized support for T1D athletes &mdash; everything you need to develop on and off the court.</p>
+  </div>
+</div>
+
+<div class="lock-cta" id="visitorLockCta">
+  <i class="ti ti-lock-filled"></i>
+  <h3>Create a free account to unlock full access.</h3>
+  <p>You're seeing a preview. Sign up free to unlock this entire page and every core educational page on the site.</p>
+  <div class="lock-cta-btns">
+    <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="btn-orange" target="_blank">Create Free Account</a>
+    <a href="login.html" class="btn-ghost-dark">Log In</a>
+  </div>
+</div>
+
+<div class="quick-links-bar">
+  <a href="#coaching" class="quick-link">Coaching</a>
+  <a href="#fitness" class="quick-link">Fitness</a>
+  <a href="#nutrition" class="quick-link">Nutrition</a>
+  <a href="#mental-performance" class="quick-link">Mental Performance</a>
+  <a href="#type1-diabetes" class="quick-link">Type 1 Diabetes</a>
+  <a href="#injury-prevention" class="quick-link">Injury Prevention</a>
+  <a href="#blog" class="quick-link">Blog</a>
+</div>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Explore Athlete Development</div>
+    <h2 class="serif-h" style="font-size:40px">What's inside <em>each area.</em></h2>
+    <p class="body-copy" style="margin-top:.75rem;max-width:640px">Here's what you'll find when you click into each section below.</p>
+
+    <div class="subpage-detail" id="coaching">
+      <div class="subpage-detail-icon"><i class="ti ti-device-laptop"></i></div>
+      <div>
+        <h3>Coaching</h3>
+        <p>Professional coaching services built around your game and goals, from quick consultations to full recruiting support.</p>
+        <ul>
+          <li>Online Consultation</li>
+          <li>1-on-1 Virtual Coaching</li>
+          <li>Video Review Sessions</li>
+          <li>In-Person Lessons</li>
+          <li>College Path Program</li>
+        </ul>
+        <a href="coaching.html" class="btn-orange">Explore Coaching</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="fitness">
+      <div class="subpage-detail-icon"><i class="ti ti-run"></i></div>
+      <div>
+        <h3>Fitness</h3>
+        <p>The physical pillars every competitive athlete needs, plus programs built for every level from beginner to advanced.</p>
+        <ul>
+          <li>Strength</li>
+          <li>Speed &amp; Agility</li>
+          <li>Endurance</li>
+          <li>Mobility &amp; Flexibility</li>
+          <li>Recovery &amp; Regeneration</li>
+        </ul>
+        <a href="fitness.html" class="btn-orange">Explore Fitness</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="nutrition">
+      <div class="subpage-detail-icon"><i class="ti ti-salad"></i></div>
+      <div>
+        <h3>Nutrition</h3>
+        <p>How to fuel your body for performance, recovery, and long-term health &mdash; from macronutrients to hydration strategy.</p>
+        <ul>
+          <li>Macronutrients</li>
+          <li>Micronutrients</li>
+          <li>Hydration &amp; Electrolytes</li>
+        </ul>
+        <a href="nutrition.html" class="btn-orange">Explore Nutrition</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="mental-performance">
+      <div class="subpage-detail-icon"><i class="ti ti-brain"></i></div>
+      <div>
+        <h3>Mental Performance</h3>
+        <p>The mental skills that separate good players from great competitors &mdash; trainable, just like any technical skill.</p>
+        <ul>
+          <li>Focus &amp; Concentration</li>
+          <li>Confidence &amp; Self-Belief</li>
+          <li>Emotional Control</li>
+          <li>Resilience</li>
+          <li>Visualization</li>
+          <li>Goal Setting</li>
+        </ul>
+        <a href="mental-performance.html" class="btn-orange">Explore Mental Performance</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="type1-diabetes">
+      <div class="subpage-detail-icon"><i class="ti ti-heartbeat"></i></div>
+      <div>
+        <h3>Type 1 Diabetes</h3>
+        <p>Specialized guidance for athletes managing T1D &mdash; blood sugar management, nutrition, and competing safely at any level.</p>
+        <ul>
+          <li>Blood Sugar Management</li>
+          <li>Exercise Strategies</li>
+          <li>Health &amp; Safety</li>
+          <li>The Diabetes Athlete Roadmap</li>
+        </ul>
+        <a href="type1-diabetes.html" class="btn-orange">Explore T1D Guidance</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="injury-prevention">
+      <div class="subpage-detail-icon"><i class="ti ti-shield-check"></i></div>
+      <div>
+        <h3>Injury Prevention</h3>
+        <p>A proven system combining prevention, recovery, and time management so you can stay healthy and keep performing.</p>
+        <ul>
+          <li>Injury Prevention</li>
+          <li>Smart Recovery</li>
+          <li>Time Management</li>
+          <li>Individual Rehab Programs</li>
+        </ul>
+        <a href="injury-prevention.html" class="btn-orange">Explore Injury Prevention</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="blog">
+      <div class="subpage-detail-icon"><i class="ti ti-pencil"></i></div>
+      <div>
+        <h3>Blog</h3>
+        <p>Articles, insights, and stories from Mary's experience as a D1 athlete, coach, and T1D advocate in the world of elite sport.</p>
+        <a href="blog.html" class="btn-orange">Read the Blog</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="membership-cta">
+  <div class="cta-wrap">
+    <div class="cta-eyebrow">Join MPL Pursuits</div>
+    <h2 class="cta-heading">Ready to <em>unlock everything?</em></h2>
+    <p class="cta-body">Get full access to all athlete development content, coaching resources, NIL &amp; transfer guidance, and more. Start free or go all in.</p>
+    <div class="pricing-row">
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Free</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-desc">Full access to core educational pages</div>
+        <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="pricing-btn-ghost" target="_blank">Create Free Account</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Performance Athlete</div>
+        <div class="pricing-price">$80<span>/mo</span></div>
+        <div class="pricing-desc">Full subpages & tools &mdash; 5% off lessons</div>
+        <a href="https://buy.stripe.com/6oU4gB0Eq8qacSW1c6a3u09" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card pricing-featured">
+        <div class="pricing-badge">Most Popular &middot; Limited Time</div>
+        <div class="pricing-tier-label">Elite Athlete</div>
+        <div class="pricing-price">$150<span>/mo</span></div>
+        <div class="pricing-desc">Complete support system &mdash; 10% off lessons</div>
+        <a href="https://buy.stripe.com/aFa9AVgDobCm2ei2gaa3u08" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-badge">Best Value</div>
+        <div class="pricing-tier-label">Annual Membership</div>
+        <div class="pricing-price"><span style="font-size:15px;text-decoration:line-through;opacity:.45;margin-right:4px">$850</span>$500<span>/yr</span></div>
+        <div class="pricing-desc">Limited time &mdash; regularly $850/yr</div>
+        <a href="https://buy.stripe.com/5kQ5kFbj4ayiaKOcUOa3u0b" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+    </div>
+    <p class="cta-signin">Already a member? <a href="login.html">Log In &rarr;</a></p>
+  </div>
+</section>
+<footer>
+  <div class="footer-inner">
+    <div><span class="footer-brand">MPL Pursuits</span><p class="footer-tagline">Premium coaching for athletes.<br>Train smarter. Compete harder.<br>Find your college with confidence.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="coaching.html">Coaching</a><a href="college-route.html">College Route</a><a href="shop.html">Shop</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Contact Us</a><a href="#">FAQ</a><a href="#">Privacy Policy</a></div>
+    <div class="footer-col"><h4>Follow</h4><a href="https://www.instagram.com/mary__profit/" target="_blank">Instagram @mary__profit</a><a href="https://www.tiktok.com/@mary.profit" target="_blank">TikTok @mary.profit</a></div>
+  </div>
+  <div class="footer-copy"><p>&copy; 2026 MPL Pursuits LLC. All rights reserved.</p><p style="font-size:11px;color:#8d8a9c">Built for athletes who want more.</p></div>
+</footer>
+<script>document.getElementById('mobileToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open')});</script>
+<script type="module">
+  import { initPage } from './js/auth.js';
+  initPage({ gate: 'visitor' });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+

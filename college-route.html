@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>College Route &mdash; MPL Pursuits</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+  /* STEPS */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+  .steps-list{display:flex;flex-direction:column}
+  .step{display:flex;gap:1.5rem;border-top:0.5px solid #4a2b7a;padding:1.5rem 0}
+  .step:last-child{border-bottom:0.5px solid #4a2b7a}
+  .step-num{font-family:var(--serif);font-size:36px;font-weight:300;color:#4a2b7a;line-height:1;flex-shrink:0;width:44px}
+  .step-title{font-size:14px;font-weight:500;color:#241c30;margin-bottom:6px}
+  .step-body{font-size:13px;color:#332a3d;line-height:1.7}
+  /* INCLUDED */
+  .included-dark{background:#3b1768;border-bottom:1px solid #4a2b7a}
+  .included-dark .eyebrow{color:#e8620a}
+  .included-dark h2{font-family:var(--serif);font-size:44px;font-weight:300;color:#fff}
+  .included-dark h2 em{font-style:italic;color:var(--gold)}
+  .included-dark .body-copy{color:#d6d3e0;margin-top:1rem}
+  .included-items{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2rem}
+  .inc-item{display:flex;align-items:start;gap:10px;font-size:13px;color:#d6d3e0;line-height:1.6}
+  .inc-item i{font-size:18px;color:var(--gold);flex-shrink:0;margin-top:1px}
+  /* NCAA GRID */
+  .ncaa-grid{display:flex;flex-direction:column;gap:2px;background:var(--border)}
+  .ncaa-box{background:#3b1768;padding:1.5rem 2rem}
+  .ncaa-box-title{font-family:var(--serif);font-size:20px;font-weight:400;color:#EDEBF2;margin-bottom:6px}
+  .ncaa-box-body{font-size:13px;color:#d6d3e0;line-height:1.7}
+  /* PRICING - COMING SOON */
+  .pricing-section .inner{text-align:center}
+  .pricing-card{max-width:480px;margin:0 auto;border:1px solid #4a2b7a;padding:3rem;background:#3b1768;position:relative;overflow:hidden}
+  .coming-soon-overlay{position:absolute;inset:0;background:rgba(30,10,46,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  .coming-soon-label{font-family:var(--serif);font-size:48px;font-weight:300;color:#fff;font-style:italic}
+  .coming-soon-sub{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8d8a9c}
+  .presale-btn{background:var(--gold);color:#fff;padding:12px 28px;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:var(--sans);font-weight:500;text-decoration:none;display:inline-block;margin-top:4px}
+  .presale-btn:hover{background:var(--gold-dk)}
+  .price-amount{font-family:var(--serif);font-size:64px;font-weight:300;color:var(--gold);line-height:1}
+  .price-period{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8d8a9c;margin-top:4px;margin-bottom:1.5rem}
+  .price-features{list-style:none;display:flex;flex-direction:column;gap:10px;text-align:left;margin-bottom:2rem}
+  .price-features li{font-size:13px;color:#d6d3e0;padding-left:18px;position:relative;line-height:1.6}
+  .price-features li::before{content:'\2014';position:absolute;left:0;color:var(--gold);font-size:11px;top:2px}
+  @media(max-width:768px){.two-col,.included-dark .inner{grid-template-columns:1fr}.included-items{grid-template-columns:1fr}.stats-bar-inner{grid-template-columns:repeat(2,1fr)}}
+
+  /* QUICK LINKS BAR */
+  .quick-links-bar{display:flex;justify-content:center;gap:0;border-bottom:0.5px solid #4a2b7a;overflow-x:auto;background:#23103f;position:sticky;top:72px;z-index:90}
+  .quick-link{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8d8a9c;text-decoration:none;padding:1rem 1.5rem;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;display:block}
+  .quick-link:hover{color:#EDEBF2;border-bottom-color:var(--gold)}
+
+  /* SUBPAGE DETAIL SECTIONS */
+  .subpage-detail{display:grid;grid-template-columns:auto 1fr;gap:2rem;padding:2.5rem 0;border-bottom:0.5px solid #4a2b7a;align-items:start;scroll-margin-top:140px}
+  .subpage-detail:last-child{border-bottom:none}
+  .subpage-detail-icon{width:60px;height:60px;border-radius:50%;background:rgba(232,98,10,.12);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold);flex-shrink:0}
+  .subpage-detail h3{font-family:var(--serif);font-size:26px;font-weight:300;color:#241c30;margin-bottom:.6rem}
+  .subpage-detail p{font-size:13px;color:#4a3f57;line-height:1.8;margin-bottom:1rem;max-width:620px}
+  .subpage-detail ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:1.5rem}
+  .subpage-detail ul li{font-size:12px;color:#332a3d;padding-left:16px;position:relative}
+  .subpage-detail ul li::before{content:'\2713';position:absolute;left:0;color:var(--gold)}
+  @media(max-width:600px){.subpage-detail{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/global.css"/>
+<script src="js/global.js" defer></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="https://static.wixstatic.com/media/b7e516_99231caa7062431793f915762ea6c81d~mv2.png/v1/fill/w_96,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MPL%20LOGO%20%20(1).png" alt="MPL Pursuits Logo"/>
+    
+  </a>
+    <ul class="nav-links" id="navLinks">
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="tennis.html">Tennis</a></li>
+    <li><a href="athlete-development.html">Athlete Development</a></li>
+    <li><a href="college-route.html" class="active">College Route</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="coaching.html">Coaching</a></li>
+    <li><a href="shop.html">Shop</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-account" id="navAccount"></div>
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle navigation"><i class="ti ti-menu-2"></i></button>
+  </div>
+</nav>
+
+<div class="page-hero page-hero--center">
+  <div class="page-hero-inner">
+    <div class="eyebrow" style="color:#8d8a9c">College Route</div>
+    <h1>Your Path to College<br>Sports Starts <em>Here.</em></h1>
+    <p class="page-hero-sub">We've lived the recruiting process from both sides &mdash; as athletes and as coaches. Let us guide you through every step, from first contact to final commitment.</p>
+    <div class="page-hero-btns">
+      <a href="coaching.html" class="btn-orange">Start Your Path</a>
+      <a href="#what-included" class="btn-ghost">What's Included</a>
+    </div>
+    <div class="hero-creds">
+      <div class="hero-cred"><span class="hero-cred-val">12+</span><span class="hero-cred-lbl">College Placements</span></div>
+      <div class="hero-cred"><span class="hero-cred-val">D1</span><span class="hero-cred-lbl">Coaching Experience</span></div>
+      <div class="hero-cred"><span class="hero-cred-val">NCAA</span><span class="hero-cred-lbl">Expert Navigation</span></div>
+      <div class="hero-cred"><span class="hero-cred-val">100%</span><span class="hero-cred-lbl">Athlete-First</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="lock-cta" id="visitorLockCta">
+  <i class="ti ti-lock-filled"></i>
+  <h3>Create a free account to unlock full access.</h3>
+  <p>You're seeing a preview. Sign up free to unlock this entire page and every core educational page on the site.</p>
+  <div class="lock-cta-btns">
+    <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="btn-orange" target="_blank">Create Free Account</a>
+    <a href="login.html" class="btn-ghost-dark">Log In</a>
+  </div>
+</div>
+
+<div class="quick-links-bar">
+  <a href="#college-divisions" class="quick-link">College Divisions</a>
+  <a href="#ncaa-rules" class="quick-link">NCAA Rules &amp; Regulations</a>
+  <a href="#nil-education" class="quick-link">NIL Education</a>
+  <a href="#transferring" class="quick-link">Transferring</a>
+  <a href="#life-after-college" class="quick-link">Life After College</a>
+</div>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Explore College Route</div>
+    <h2 class="serif-h" style="font-size:40px">What's inside <em>each area.</em></h2>
+    <p class="body-copy" style="margin-top:.75rem;max-width:640px">Here's what you'll find when you click into each section below.</p>
+
+    <div class="subpage-detail" id="college-divisions">
+      <div class="subpage-detail-icon"><i class="ti ti-school"></i></div>
+      <div>
+        <h3>College Divisions</h3>
+        <p>Understand D1, D2, D3, and JUCO &mdash; what each level actually demands, and which division is the right fit for your athletic and academic profile.</p>
+        <ul>
+          <li>NCAA Division I</li>
+          <li>NCAA Division II</li>
+          <li>NCAA Division III</li>
+          <li>Junior College (JUCO)</li>
+        </ul>
+        <a href="college-divisions.html" class="btn-orange">Explore College Divisions</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="ncaa-rules">
+      <div class="subpage-detail-icon"><i class="ti ti-clipboard-list"></i></div>
+      <div>
+        <h3>NCAA Rules &amp; Regulations</h3>
+        <p>Know the recruiting calendar, contact rules, and communication guidelines that determine how and when coaches can interact with you.</p>
+        <ul>
+          <li>Communication Rules</li>
+          <li>Recruiting Calendar Periods</li>
+          <li>Common Misunderstandings</li>
+        </ul>
+        <a href="ncaa-rules.html" class="btn-orange">Explore NCAA Rules</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="nil-education">
+      <div class="subpage-detail-icon"><i class="ti ti-coin"></i></div>
+      <div>
+        <h3>NIL Education</h3>
+        <p>Learn how to build your brand, earn income, and grow long-term wealth as a student-athlete while staying NCAA compliant.</p>
+        <ul>
+          <li>Ways to Earn Through NIL</li>
+          <li>The NIL Roadmap</li>
+          <li>Compliance &amp; Tax Basics</li>
+          <li>Wealth-Building Blueprint</li>
+        </ul>
+        <a href="nil-education.html" class="btn-orange">Explore NIL Education</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="transferring">
+      <div class="subpage-detail-icon"><i class="ti ti-arrows-exchange"></i></div>
+      <div>
+        <h3>Transferring</h3>
+        <p>If your current program isn't the right fit, learn how the transfer portal works, your eligibility windows, and how to find your next home.</p>
+        <ul>
+          <li>Why Athletes Transfer</li>
+          <li>The Transfer Process</li>
+          <li>NCAA Eligibility Rules</li>
+          <li>What Coaches Look For</li>
+        </ul>
+        <a href="transferring.html" class="btn-orange">Explore Transferring</a>
+      </div>
+    </div>
+
+    <div class="subpage-detail" id="life-after-college">
+      <div class="subpage-detail-icon"><i class="ti ti-compass"></i></div>
+      <div>
+        <h3>Life After College</h3>
+        <p>Your college career is a chapter, not the whole book. Plan your transition, explore career pathways, and prepare for what's next.</p>
+        <ul>
+          <li>Managing the Transition</li>
+          <li>Career Pathways</li>
+          <li>The 30/60/90 Day Plan</li>
+        </ul>
+        <a href="life-after-college.html" class="btn-orange">Explore Life After College</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">The Roadmap</div>
+        <h2 class="serif-h" style="font-size:44px">A clear plan from <em>first email</em> to final commitment.</h2>
+        <p class="body-copy" style="margin-top:1.25rem">The college recruiting process is overwhelming &mdash; but it doesn't have to be. We've mapped every step so you and your family always know what's next.</p>
+      </div>
+      <div class="steps-list">
+        <div class="step"><div class="step-num">01</div><div><div class="step-title">Assessment & Goal Setting</div><p class="step-body">We evaluate your current level, academic profile, and goals to identify the right college tier and fit.</p></div></div>
+        <div class="step"><div class="step-num">02</div><div><div class="step-title">Target School List</div><p class="step-body">Build a customized list of schools where you're realistically competitive &mdash; academically and athletically.</p></div></div>
+        <div class="step"><div class="step-num">03</div><div><div class="step-title">Coach Outreach</div><p class="step-body">Learn how to write effective emails, follow up professionally, and build relationships with college coaches.</p></div></div>
+        <div class="step"><div class="step-num">04</div><div><div class="step-title">Visits & Communication</div><p class="step-body">Prepare for official visits, campus tours, and how to evaluate offers when they come in.</p></div></div>
+        <div class="step"><div class="step-num">05</div><div><div class="step-title">Commitment & NLI</div><p class="step-body">Understand the National Letter of Intent, scholarship negotiations, and what committing really means.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="membership-cta">
+  <div class="cta-wrap">
+    <div class="cta-eyebrow">Join MPL Pursuits</div>
+    <h2 class="cta-heading">Ready to <em>unlock everything?</em></h2>
+    <p class="cta-body">Get full access to lesson content, NIL &amp; transfer guidance, the resource library, coaching systems, and more. Start free or go all in.</p>
+    <div class="pricing-row">
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Free</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-desc">Full access to core educational pages</div>
+        <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="pricing-btn-ghost" target="_blank">Create Free Account</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Performance Athlete</div>
+        <div class="pricing-price">$80<span>/mo</span></div>
+        <div class="pricing-desc">Full subpages & tools &mdash; 5% off lessons</div>
+        <a href="https://buy.stripe.com/6oU4gB0Eq8qacSW1c6a3u09" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card pricing-featured">
+        <div class="pricing-badge">Most Popular &middot; Limited Time</div>
+        <div class="pricing-tier-label">Elite Athlete</div>
+        <div class="pricing-price">$150<span>/mo</span></div>
+        <div class="pricing-desc">Complete support system &mdash; 10% off lessons</div>
+        <a href="https://buy.stripe.com/aFa9AVgDobCm2ei2gaa3u08" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-badge">Best Value</div>
+        <div class="pricing-tier-label">Annual Membership</div>
+        <div class="pricing-price"><span style="font-size:15px;text-decoration:line-through;opacity:.45;margin-right:4px">$850</span>$500<span>/yr</span></div>
+        <div class="pricing-desc">Limited time &mdash; regularly $850/yr</div>
+        <a href="https://buy.stripe.com/5kQ5kFbj4ayiaKOcUOa3u0b" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+    </div>
+    <p class="cta-signin">Already a member? <a href="login.html">Log In &rarr;</a></p>
+  </div>
+</section>
+<div class="cta-strip">
+  <h2>Ready to Find Your College?</h2>
+  <p>Whether you're a freshman just starting out or a junior with a tight timeline &mdash; we have a path for you.</p>
+  <a href="https://buy.stripe.com/cNifZj2My9ue1ae9ICa3u0f" class="btn-white" target="_blank">Purchase Now</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div><span class="footer-brand">MPL Pursuits</span><p class="footer-tagline">Premium coaching for athletes.<br>Train smarter. Compete harder.<br>Find your college with confidence.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="coaching.html">Coaching</a><a href="college-route.html">College Route</a><a href="shop.html">Shop</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Contact Us</a><a href="#">FAQ</a><a href="#">Privacy Policy</a></div>
+    <div class="footer-col"><h4>Follow</h4><a href="https://www.instagram.com/mary__profit/" target="_blank">Instagram @mary__profit</a><a href="https://www.tiktok.com/@mary.profit" target="_blank">TikTok @mary.profit</a></div>
+  </div>
+  <div class="footer-copy"><p>&copy; 2026 MPL Pursuits LLC. All rights reserved.</p><p style="font-size:11px;color:#8d8a9c">Built for athletes who want more.</p></div>
+</footer>
+<script>document.getElementById('mobileToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open')});</script>
+<script type="module">
+  import { initPage } from './js/auth.js';
+  initPage({ gate: 'visitor' });
+</script>
+</body></html>
+
+
+
+
+
+
+
+
+
+

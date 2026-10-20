@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Tennis &mdash; Learning &mdash; MPL Pursuits</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+  /* HUB HERO */
+  .hub-hero{padding:5rem 2rem 4rem}
+  .hub-feat-row{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin:2.5rem 0}
+  .feat-item{max-width:170px;text-align:center}
+  .feat-item i{font-size:26px;color:var(--gold);margin-bottom:.75rem;display:block}
+  .feat-item h4{font-family:var(--serif);font-size:15px;font-weight:400;color:#EDEBF2;margin-bottom:.35rem}
+  .feat-item p{font-size:11px;color:#b6b2c2;line-height:1.5}
+  .hub-hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* LEARNING SYSTEM — 3-COLUMN (Master / Drills / Videos) */
+  .learn-tri-col{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:2.5rem;margin-top:2.5rem;align-items:start}
+  @media(max-width:960px){.learn-tri-col{grid-template-columns:1fr}}
+  .learn-col-title{font-family:var(--serif);font-size:19px;font-weight:400;color:#241c30;margin-bottom:.3rem}
+  .learn-col-sub{font-size:12px;color:#6b6578;margin-bottom:1.25rem}
+
+  .master-list{list-style:none;display:flex;flex-direction:column;gap:1.1rem}
+  .master-list li{display:flex;gap:12px;align-items:flex-start}
+  .master-list i{font-size:18px;color:var(--purple);margin-top:2px;flex-shrink:0}
+  .master-list h5{font-size:13px;color:#241c30;margin-bottom:2px}
+  .master-list p{font-size:11.5px;color:#4a3f57;line-height:1.55}
+
+  .filter-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+  .filter-tab{background:none;border:0.5px solid #cabfd6;color:#4a3f57;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:7px 12px;cursor:pointer;font-family:var(--sans);transition:all .2s}
+  .filter-tab:hover{border-color:var(--purple);color:#241c30}
+  .filter-tab.active{background:var(--purple);border-color:var(--purple);color:#fff}
+
+  .drill-list{display:flex;flex-direction:column;gap:.85rem}
+  .drill-card{display:flex;gap:12px;background:#fff;border:0.5px solid var(--border);padding:.85rem;box-shadow:0 2px 10px rgba(20,15,30,.06)}
+  .drill-thumb{width:52px;height:52px;background:#23103f;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .drill-thumb i{font-size:16px;color:var(--gold)}
+  .drill-info h5{font-size:12.5px;color:#241c30;margin-bottom:2px}
+  .drill-info p{font-size:11px;color:#6b6578;line-height:1.45;margin-bottom:.4rem}
+  .drill-meta{display:flex;gap:10px;align-items:center}
+  .level-tag{font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:var(--gold);border:0.5px solid var(--gold);padding:2px 7px}
+  .drill-time{font-size:10px;color:#6b6578;display:flex;align-items:center;gap:3px}
+
+  .video-featured{width:100%;aspect-ratio:16/9;background:#3b1768;border:0.5px solid #4a2b7a;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+  .video-featured i{font-size:32px;color:var(--gold)}
+  .video-list{display:flex;flex-direction:column;gap:.75rem}
+  .video-item{display:flex;gap:10px;align-items:center}
+  .video-item-thumb{width:44px;height:44px;background:#3b1768;border:0.5px solid #4a2b7a;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .video-item-thumb i{font-size:13px;color:var(--gold)}
+  .video-item h5{font-size:12px;color:#241c30;margin-bottom:1px}
+  .video-item p{font-size:10.5px;color:#6b6578;line-height:1.4}
+  .video-time{font-size:10px;color:#6b6578;flex-shrink:0;margin-left:auto}
+
+  /* GROW FASTER ICON ROW */
+  .grow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;margin:2.5rem 0}
+  @media(max-width:900px){.grow-grid{grid-template-columns:1fr 1fr 1fr}}
+  @media(max-width:560px){.grow-grid{grid-template-columns:1fr 1fr}}
+  .grow-item{text-align:center}
+  .grow-item i{font-size:22px;color:var(--gold);margin-bottom:.6rem;display:block}
+  .grow-item h5{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#241c30}
+
+  /* MORE WAYS TO LEARN — CLOSING STRIP */
+  .more-ways-strip{background:#23103f;padding:3rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2rem}
+  .more-ways-icons{display:flex;gap:2.5rem;flex-wrap:wrap}
+  .more-ways-icons div{display:flex;align-items:center;gap:10px}
+  .more-ways-icons i{font-size:18px;color:var(--gold)}
+  .more-ways-icons h5{font-size:12px;color:#EDEBF2}
+  .more-ways-quote{font-size:13px;font-style:italic;color:#d6d3e0;max-width:280px;text-align:center}
+
+  /* 1-ON-1 HELP */
+  .help-1on1-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:900px;margin:2rem auto 2rem;text-align:left}
+  @media(max-width:700px){.help-1on1-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.help-1on1-grid{grid-template-columns:1fr}}
+  .help-1on1-item i{font-size:20px;color:#fff;margin-bottom:.5rem;display:block}
+  .help-1on1-item h5{font-size:13px;color:#fff;margin-bottom:.25rem}
+  .help-1on1-item p{font-size:11px;color:rgba(255,255,255,.75);line-height:1.5}
+  .help-1on1-note{font-size:11px;color:rgba(255,255,255,.7);margin-top:1.25rem}
+
+  /* FREE VS PREMIUM */
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2.5rem auto 0;max-width:820px}
+  @media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
+  .compare-card{background:#fff;border:0.5px solid var(--border);padding:2rem;position:relative;box-shadow:0 2px 10px rgba(20,15,30,.06)}
+  .compare-card.featured{border-color:var(--gold)}
+  .compare-badge{position:absolute;top:-1px;right:-1px;background:var(--gold);color:#fff;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px}
+  .compare-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6b6578;margin-bottom:1rem}
+  .compare-card.featured .compare-label{color:var(--gold)}
+  .compare-card ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
+  .compare-card ul li{font-size:13px;color:#332a3d;padding-left:18px;position:relative;line-height:1.5}
+  .compare-card ul li::before{content:'\2713';position:absolute;left:0;color:var(--gold)}
+
+  /* TRUST BAR */
+  .trust-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2rem}
+  @media(max-width:900px){.trust-bar{grid-template-columns:1fr 1fr}}
+  @media(max-width:500px){.trust-bar{grid-template-columns:1fr}}
+  .trust-bar-item{text-align:center}
+  .trust-bar-item i{font-size:22px;color:var(--gold);margin-bottom:.6rem;display:block}
+  .trust-bar-item h5{font-size:13px;color:#241c30;margin-bottom:.3rem}
+  .trust-bar-item p{font-size:11px;color:#6b6578;line-height:1.5}
+
+  /* CLOSING TAGLINE */
+  .closing-tagline{font-family:var(--serif);font-size:16px;font-style:italic;font-weight:400;color:#EDEBF2;margin-bottom:.9rem}
+</style>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/global.css"/>
+<script src="js/global.js" defer></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><img src="https://static.wixstatic.com/media/b7e516_99231caa7062431793f915762ea6c81d~mv2.png/v1/fill/w_96,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MPL%20LOGO%20%20(1).png" alt="MPL Pursuits Logo"/></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="tennis.html" class="active">Tennis</a></li>
+    <li><a href="athlete-development.html">Athlete Development</a></li>
+    <li><a href="college-route.html">College Route</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="coaching.html">Coaching</a></li>
+    <li><a href="shop.html">Shop</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-account" id="navAccount"></div>
+    <button class="nav-mobile-toggle" id="mobileToggle">&#9776;</button>
+  </div>
+</nav>
+
+<div class="page-hero page-hero--center hub-hero">
+  <div class="page-eyebrow">Tennis Learning Hub</div>
+  <h1 class="page-h">Better Every Day.<br><em>Stronger Every Match.</em></h1>
+  <p class="page-sub">Master the skills, strategies, and mindset to take your game to the next level. Access expert coaching, drills, video lessons, and proven guidance &mdash; all in one place.</p>
+  <div class="hub-feat-row">
+    <div class="feat-item"><i class="ti ti-school"></i><h4>Learn</h4><p>Step-by-step instruction from experts.</p></div>
+    <div class="feat-item"><i class="ti ti-target-arrow"></i><h4>Practice</h4><p>On-court drills to build muscle memory and consistency.</p></div>
+    <div class="feat-item"><i class="ti ti-trophy"></i><h4>Perform</h4><p>Match-play strategies to help you compete with confidence.</p></div>
+    <div class="feat-item"><i class="ti ti-chart-arrows"></i><h4>Improve</h4><p>Track progress and keep leveling up every day.</p></div>
+  </div>
+  <div class="hub-hero-btns">
+    <a href="library.html" class="btn-orange">Explore Drills &amp; Lessons</a>
+    <a href="library.html" class="btn-ghost">Watch Intro Video</a>
+  </div>
+</div>
+
+<div class="lock-cta" id="visitorLockCta">
+  <i class="ti ti-lock-filled"></i>
+  <h3>Create a free account to unlock full access.</h3>
+  <p>You're seeing a preview. Sign up free to unlock this entire page.</p>
+  <div class="lock-cta-btns">
+    <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="btn-orange" target="_blank">Create Free Account</a>
+    <a href="login.html" class="btn-ghost-dark">Log In</a>
+  </div>
+</div>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Your Complete Learning System</div>
+    <h2 class="serif-h" style="font-size:36px">Everything you need <em>to level up.</em></h2>
+    <p class="body-copy" style="margin-top:.75rem;max-width:680px">A complete system to improve every part of your game &mdash; what to master, drills to build confidence, and video lessons to learn from.</p>
+    <div class="learn-tri-col">
+      <div>
+        <div class="learn-col-title">What You Can Master</div>
+        <p class="learn-col-sub">A complete system to improve every part of your game.</p>
+        <ul class="master-list">
+          <li><i class="ti ti-swipe"></i><div><h5>Stroke Development</h5><p>Build clean, powerful strokes with technical precision.</p></div></li>
+          <li><i class="ti ti-chess-knight"></i><div><h5>Tactics &amp; Strategy</h5><p>Understand the game. Make smarter decisions on court.</p></div></li>
+          <li><i class="ti ti-run"></i><div><h5>Footwork &amp; Movement</h5><p>Improve speed, balance, and court coverage.</p></div></li>
+          <li><i class="ti ti-ball-tennis"></i><div><h5>Serve &amp; Return</h5><p>Develop a more consistent, effective serve and return.</p></div></li>
+          <li><i class="ti ti-brain"></i><div><h5>Mental Toughness</h5><p>Train your mind to stay calm, focused, and confident.</p></div></li>
+        </ul>
+        <a href="library.html" class="btn-ghost-dark" style="margin-top:1.5rem">View All Categories</a>
+      </div>
+      <div>
+        <div class="learn-col-title">Drills to Build Confidence</div>
+        <p class="learn-col-sub">Structured drills for every skill level.</p>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-level="all">All Drills</button>
+          <button class="filter-tab" data-level="beginner">Beginner</button>
+          <button class="filter-tab" data-level="intermediate">Intermediate</button>
+          <button class="filter-tab" data-level="advanced">Advanced</button>
+        </div>
+        <div class="drill-list" id="drillList">
+          <div class="drill-card" data-level="all">
+            <div class="drill-thumb"><i class="ti ti-player-play"></i></div>
+            <div class="drill-info"><h5>Forehand Consistency Drill</h5><p>Builds smooth, controlled forehands with depth and accuracy.</p><div class="drill-meta"><span class="level-tag">All Levels</span><span class="drill-time"><i class="ti ti-clock"></i>5:12</span></div></div>
+          </div>
+          <div class="drill-card" data-level="intermediate">
+            <div class="drill-thumb"><i class="ti ti-player-play"></i></div>
+            <div class="drill-info"><h5>Serve Placement Drill</h5><p>Improve serve accuracy, power, and placement under pressure.</p><div class="drill-meta"><span class="level-tag">Intermediate</span><span class="drill-time"><i class="ti ti-clock"></i>6:45</span></div></div>
+          </div>
+          <div class="drill-card" data-level="advanced">
+            <div class="drill-thumb"><i class="ti ti-player-play"></i></div>
+            <div class="drill-info"><h5>Approach &amp; Volley Drill</h5><p>Perfect timing and finish at the net with confidence.</p><div class="drill-meta"><span class="level-tag">Advanced</span><span class="drill-time"><i class="ti ti-clock"></i>7:03</span></div></div>
+          </div>
+          <div class="drill-card" data-level="all">
+            <div class="drill-thumb"><i class="ti ti-player-play"></i></div>
+            <div class="drill-info"><h5>Defensive Recovery Drill</h5><p>Learn how to recover, reset, and turn defense into offense.</p><div class="drill-meta"><span class="level-tag">All Levels</span><span class="drill-time"><i class="ti ti-clock"></i>6:18</span></div></div>
+          </div>
+        </div>
+        <a href="library.html" class="btn-ghost-dark" style="margin-top:1.5rem">View All Drills</a>
+      </div>
+      <div>
+        <div class="learn-col-title">Video Lessons &amp; Tips</div>
+        <p class="learn-col-sub">Learn from coaches. Watch. Apply. Improve.</p>
+        <div class="video-featured"><i class="ti ti-player-play"></i></div>
+        <div class="video-list">
+          <div class="video-item"><div class="video-item-thumb"><i class="ti ti-player-play"></i></div><div><h5>How to Create More Topspin on Your Forehand</h5><p>Coach breakdown, slow motion &amp; key mistakes to avoid.</p></div><span class="video-time">8:24</span></div>
+          <div class="video-item"><div class="video-item-thumb"><i class="ti ti-player-play"></i></div><div><h5>Backhand Technique Breakdown</h5><p>Key positions, contact points, and follow-through.</p></div><span class="video-time">9:15</span></div>
+          <div class="video-item"><div class="video-item-thumb"><i class="ti ti-player-play"></i></div><div><h5>How to Read Your Opponent</h5><p>Anticipation, patterns, and decision-making.</p></div><span class="video-time">7:30</span></div>
+          <div class="video-item"><div class="video-item-thumb"><i class="ti ti-player-play"></i></div><div><h5>3 Mental Shifts to Win More Matches</h5><p>Focus, belief, and composure under pressure.</p></div><span class="video-time">6:09</span></div>
+        </div>
+        <a href="library.html" class="btn-ghost-dark" style="margin-top:1.5rem">Browse All Videos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="eyebrow" style="color:rgba(255,255,255,.7)">Get Personalized Help</div>
+  <h2>Struggling with something <em style="font-style:italic;color:#fff">specific?</em></h2>
+  <p>Everyone has areas they need to improve. Our 1-on-1 online sessions give you focused attention and a custom plan to fix what's holding your game back &mdash; faster than practicing alone ever could.</p>
+  <div class="help-1on1-grid">
+    <div class="help-1on1-item"><i class="ti ti-eye"></i><h5>Personalized Feedback</h5><p>Expert eyes on your game, not generic advice.</p></div>
+    <div class="help-1on1-item"><i class="ti ti-clipboard-list"></i><h5>Custom Plan</h5><p>Built around your weaknesses and your goals.</p></div>
+    <div class="help-1on1-item"><i class="ti ti-bolt"></i><h5>Faster Progress</h5><p>Fix real issues instead of guessing what's wrong.</p></div>
+    <div class="help-1on1-item"><i class="ti ti-target"></i><h5>Accountability</h5><p>Stay on track between sessions and keep improving.</p></div>
+  </div>
+  <a href="https://buy.stripe.com/cNidRbaf0eOydX0cUOa3u0e" class="btn-white" target="_blank">Purchase Now</a>
+  <p class="help-1on1-note">30 or 60 minute sessions available &mdash; online, from anywhere.</p>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Grow Faster</div>
+    <h2 class="serif-h" style="font-size:36px">More content. More structure. <em>More results.</em></h2>
+    <div class="grow-grid">
+      <div class="grow-item"><i class="ti ti-device-tv"></i><h5>Full Access</h5></div>
+      <div class="grow-item"><i class="ti ti-clipboard-list"></i><h5>Structured Learning</h5></div>
+      <div class="grow-item"><i class="ti ti-star"></i><h5>Exclusive Content</h5></div>
+      <div class="grow-item"><i class="ti ti-chart-arrows"></i><h5>Track Your Progress</h5></div>
+      <div class="grow-item"><i class="ti ti-users"></i><h5>Supportive Community</h5></div>
+    </div>
+    <div class="eyebrow" style="margin-top:2.5rem">Free vs. Premium</div>
+    <h2 class="serif-h" style="font-size:36px">What's the <em>difference?</em></h2>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-label">Free Membership</div>
+        <ul>
+          <li>Full access to core educational pages</li>
+          <li>Weekly newsletter</li>
+          <li>Blog access</li>
+        </ul>
+        <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="btn-orange" target="_blank">Join Free</a>
+      </div>
+      <div class="compare-card featured">
+        <div class="compare-badge">Premium</div>
+        <div class="compare-label">Performance Athlete</div>
+        <ul>
+          <li>Full drill &amp; video library</li>
+          <li>Structured learning paths</li>
+          <li>Exclusive content &amp; guides</li>
+          <li>Progress tracking</li>
+        </ul>
+        <a href="index.html#membership" class="btn-orange">Upgrade to Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner" style="padding-bottom:2rem">
+    <div class="eyebrow">Why MPL Pursuits</div>
+    <h2 class="serif-h" style="font-size:32px">Built to help you <em>actually improve.</em></h2>
+    <div class="trust-bar">
+      <div class="trust-bar-item"><i class="ti ti-award"></i><h5>Expert Coaching</h5><p>Learn from experienced coaches and players.</p></div>
+      <div class="trust-bar-item"><i class="ti ti-device-mobile"></i><h5>Anytime, Anywhere</h5><p>Access on any device, anytime you want.</p></div>
+      <div class="trust-bar-item"><i class="ti ti-stairs-up"></i><h5>Step-by-Step Progression</h5><p>From fundamentals to advanced game mastery.</p></div>
+      <div class="trust-bar-item"><i class="ti ti-trophy"></i><h5>Built for Real Results</h5><p>Train smarter. Play better. Win more.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="more-ways-strip">
+  <div class="more-ways-icons">
+    <div><i class="ti ti-notebook"></i><h5>Blog &amp; Articles</h5></div>
+    <div><i class="ti ti-download"></i><h5>Downloadable Resources</h5></div>
+    <div><i class="ti ti-brain"></i><h5>Court Smarts</h5></div>
+  </div>
+  <p class="more-ways-quote">&ldquo;The more you learn, the more dangerous you become.&rdquo; &mdash; MPL Pursuits</p>
+  <div>
+    <p class="closing-tagline">Start learning today. Start winning tomorrow.</p>
+    <a href="index.html#membership" class="btn-orange">Ready to Take Your Game to the Next Level?</a>
+  </div>
+</div>
+
+<section class="membership-cta">
+  <div class="cta-wrap">
+    <div class="cta-eyebrow">Join MPL Pursuits</div>
+    <h2 class="cta-heading">Ready to <em>unlock everything?</em></h2>
+    <p class="cta-body">Get full access to lesson content, NIL &amp; transfer guidance, the resource library, coaching systems, and more. Start free or go all in.</p>
+    <div class="pricing-row">
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Free</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-desc">Full access to core educational pages</div>
+        <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="pricing-btn-ghost" target="_blank">Create Free Account</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Performance Athlete</div>
+        <div class="pricing-price">$80<span>/mo</span></div>
+        <div class="pricing-desc">Full subpages & tools &mdash; 5% off lessons</div>
+        <a href="https://buy.stripe.com/6oU4gB0Eq8qacSW1c6a3u09" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card pricing-featured">
+        <div class="pricing-badge">Most Popular &middot; Limited Time</div>
+        <div class="pricing-tier-label">Elite Athlete</div>
+        <div class="pricing-price">$150<span>/mo</span></div>
+        <div class="pricing-desc">Complete support system &mdash; 10% off lessons</div>
+        <a href="https://buy.stripe.com/aFa9AVgDobCm2ei2gaa3u08" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-badge">Best Value</div>
+        <div class="pricing-tier-label">Annual Membership</div>
+        <div class="pricing-price"><span style="font-size:15px;text-decoration:line-through;opacity:.45;margin-right:4px">$850</span>$500<span>/yr</span></div>
+        <div class="pricing-desc">Limited time &mdash; regularly $850/yr</div>
+        <a href="https://buy.stripe.com/5kQ5kFbj4ayiaKOcUOa3u0b" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+    </div>
+    <p class="cta-signin">Already a member? <a href="login.html">Log In &rarr;</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><span class="footer-brand">MPL Pursuits</span><p class="footer-tagline">Premium coaching for athletes.<br>Train smarter. Compete harder.<br>Find your college with confidence.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="coaching.html">Coaching</a><a href="college-route.html">College Route</a><a href="shop.html">Shop</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Contact Us</a><a href="#">FAQ</a><a href="#">Privacy Policy</a></div>
+    <div class="footer-col"><h4>Follow</h4><a href="https://www.instagram.com/mary__profit/" target="_blank">Instagram @mary__profit</a><a href="https://www.tiktok.com/@mary.profit" target="_blank">TikTok @mary.profit</a></div>
+  </div>
+  <div class="footer-copy"><p>&copy; 2026 MPL Pursuits LLC. All rights reserved.</p><p style="font-size:11px;color:#8d8a9c">Built for athletes who want more.</p></div>
+</footer>
+<script>
+document.getElementById('mobileToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open')});
+document.querySelectorAll('.filter-tab').forEach(function(tab){
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active')});
+    this.classList.add('active');
+    var level=this.dataset.level;
+    document.querySelectorAll('.drill-card').forEach(function(card){
+      var show=level==='all'||card.dataset.level==='all'||card.dataset.level===level;
+      card.style.display=show?'flex':'none';
+    });
+  });
+});
+</script>
+<script type="module">
+  import { initPage } from './js/auth.js';
+  initPage({ gate: 'visitor' });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

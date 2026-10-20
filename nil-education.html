@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NIL Education &mdash; MPL Pursuits</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+  /* HERO FEATURE ROW */
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem;margin-top:2.5rem}
+  .feat-item{text-align:center}
+  .feat-item i{font-size:26px;color:var(--gold);margin-bottom:.75rem;display:block}
+  .feat-item h4{font-family:var(--serif);font-size:15px;font-weight:400;color:#EDEBF2;margin-bottom:.35rem}
+  .feat-item p{font-size:11px;color:#b6b2c2;line-height:1.5}
+  @media(max-width:900px){.feat-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:500px){.feat-grid{grid-template-columns:1fr}}
+
+  /* INCOME GRID */
+  .income-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
+  @media(max-width:768px){.income-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.income-grid{grid-template-columns:1fr}}
+  .income-item{background:#fff;border:0.5px solid var(--border);box-shadow:0 2px 10px rgba(20,15,30,.06);padding:1.1rem;font-size:13px;color:#332a3d;display:flex;align-items:center;gap:10px}
+  .income-item i{color:var(--gold);font-size:16px}
+
+  /* ROADMAP STEPS */
+  .roadmap-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+  @media(max-width:768px){.roadmap-steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:500px){.roadmap-steps{grid-template-columns:1fr}}
+  .roadmap-step{background:#fff;border:0.5px solid var(--border);border-top:3px solid var(--gold);box-shadow:0 2px 10px rgba(20,15,30,.06);padding:1.5rem;text-align:center}
+  .roadmap-num{width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem}
+  .roadmap-step h4{font-size:13px;color:#241c30}
+  .roadmap-step ul{list-style:none;display:flex;flex-direction:column;gap:.3rem;margin-top:.75rem;text-align:left}
+  .roadmap-step ul li{font-size:11px;color:#4a3f57;padding-left:14px;position:relative;line-height:1.5}
+  .roadmap-step ul li::before{content:'\2022';position:absolute;left:0;color:var(--gold)}
+
+  /* WHY NIL MATTERS */
+  .matters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem;margin-top:2.5rem}
+  @media(max-width:900px){.matters-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:500px){.matters-grid{grid-template-columns:1fr}}
+  .matters-item{text-align:center}
+  .matters-item i{font-size:24px;color:var(--gold);margin-bottom:.75rem;display:block}
+  .matters-item h4{font-size:14px;color:#241c30;margin-bottom:.4rem}
+  .matters-item p{font-size:12px;color:#4a3f57;line-height:1.5}
+
+  /* WHAT MOST ATHLETES DON'T KNOW */
+  .pitfall-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}
+  @media(max-width:900px){.pitfall-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.pitfall-grid{grid-template-columns:1fr}}
+  .pitfall-card{background:#fff;border:0.5px solid var(--border);box-shadow:0 2px 10px rgba(20,15,30,.06);padding:1.75rem}
+  .pitfall-card i{font-size:24px;color:var(--gold);margin-bottom:.75rem;display:block}
+  .pitfall-card h4{font-family:var(--serif);font-size:16px;font-weight:400;color:#241c30;margin-bottom:.5rem}
+  .pitfall-card p{font-size:12px;color:#4a3f57;line-height:1.6}
+
+  /* EXPLORE MORE NIL RESOURCES */
+  .locked-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+  @media(max-width:768px){.locked-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:500px){.locked-grid{grid-template-columns:1fr}}
+  .locked-card{background:#fff;border:0.5px solid var(--border);box-shadow:0 2px 10px rgba(20,15,30,.06);padding:1.5rem;position:relative;display:flex;align-items:center;gap:12px}
+  .locked-card i{color:var(--gold);font-size:18px;flex-shrink:0}
+  .locked-card span{font-size:13px;color:#332a3d;line-height:1.4}
+  .locked-card::after{content:'Members Only';position:absolute;top:10px;right:10px;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:3px 7px;background:#23103f}
+
+  /* TWO COL */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;align-items:start}
+  @media(max-width:900px){.two-col{grid-template-columns:1fr}}
+  .col-title{font-family:var(--serif);font-size:20px;font-weight:400;color:#241c30;margin-bottom:1rem}
+  .nil-check{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+  .nil-check li{font-size:13px;color:#332a3d;padding-left:20px;position:relative;line-height:1.5}
+  .nil-check li::before{content:'\2713';position:absolute;left:0;color:var(--gold);font-weight:700}
+
+  /* FREE VS PREMIUM */
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2.5rem auto 0;max-width:820px}
+  @media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
+  .compare-card{background:#fff;border:0.5px solid var(--border);box-shadow:0 2px 10px rgba(20,15,30,.06);padding:2rem;position:relative}
+  .compare-card.featured{border-color:var(--gold)}
+  .compare-badge{position:absolute;top:-1px;right:-1px;background:var(--gold);color:#fff;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px}
+  .compare-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6b6578;margin-bottom:1rem}
+  .compare-card.featured .compare-label{color:var(--gold)}
+  .compare-card ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
+  .compare-card ul li{font-size:13px;color:#332a3d;padding-left:18px;position:relative;line-height:1.5}
+  .compare-card ul li::before{content:'\2713';position:absolute;left:0;color:var(--gold)}
+</style>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/global.css"/>
+<script src="js/global.js" defer></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><img src="https://static.wixstatic.com/media/b7e516_99231caa7062431793f915762ea6c81d~mv2.png/v1/fill/w_96,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MPL%20LOGO%20%20(1).png" alt="MPL Pursuits Logo"/></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="tennis.html">Tennis</a></li>
+    <li><a href="athlete-development.html">Athlete Development</a></li>
+    <li><a href="college-route.html" class="active">College Route</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="coaching.html">Coaching</a></li>
+    <li><a href="shop.html">Shop</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-account" id="navAccount"></div>
+    <button class="nav-mobile-toggle" id="mobileToggle">&#9776;</button>
+  </div>
+</nav>
+
+<div class="page-hero page-hero--center">
+  <div class="page-eyebrow">College Route</div>
+  <h1 class="page-h">Build Your Brand.<br><em>Protect Your Future. Create Wealth Through NIL.</em></h1>
+  <p class="page-sub">NIL isn't just about sponsorships. Learn how to build a personal brand, create multiple income streams, understand contracts, follow NCAA and college rules, and develop long-term financial success.</p>
+  <div class="feat-grid">
+    <div class="feat-item"><i class="ti ti-star"></i><h4>Build Your Brand</h4><p>Develop a professional athlete identity that stands out.</p></div>
+    <div class="feat-item"><i class="ti ti-cash"></i><h4>Earn Income</h4><p>Create revenue opportunities while competing in college.</p></div>
+    <div class="feat-item"><i class="ti ti-trending-up"></i><h4>Grow Wealth</h4><p>Learn investing and financial literacy for the long term.</p></div>
+    <div class="feat-item"><i class="ti ti-shield-check"></i><h4>Protect Yourself</h4><p>Understand contracts, taxes, compliance, and college rules.</p></div>
+  </div>
+</div>
+
+<div class="lock-cta" id="visitorLockCta">
+  <i class="ti ti-lock-filled"></i>
+  <h3>Create a free account to unlock full access.</h3>
+  <p>You're seeing a preview. Sign up free, then upgrade to Performance Athlete or higher to unlock this page.</p>
+  <div class="lock-cta-btns">
+    <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="btn-orange" target="_blank">Create Free Account</a>
+    <a href="login.html" class="btn-ghost-dark">Log In</a>
+  </div>
+</div>
+
+<div class="lock-cta" id="tierLockCta">
+  <i class="ti ti-lock-filled"></i>
+  <h3>This page needs a higher membership tier.</h3>
+  <p><span class="tier-lock-need">Performance Athlete or higher</span> unlocks this subpage. Upgrade anytime to get full access.</p>
+  <div class="lock-cta-btns">
+    <a href="index.html#membership" class="btn-orange">Upgrade Membership</a>
+  </div>
+</div>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">The Opportunity</div>
+    <h2 class="serif-h" style="font-size:36px">Why NIL <em>matters.</em></h2>
+    <div class="matters-grid">
+      <div class="matters-item"><i class="ti ti-cash"></i><h4>Earn Before Going Pro</h4><p>Start generating real income while you're still competing in college.</p></div>
+      <div class="matters-item"><i class="ti ti-briefcase"></i><h4>Build Career Opportunities</h4><p>Turn NIL relationships into internships, jobs, and connections after school.</p></div>
+      <div class="matters-item"><i class="ti ti-wallet"></i><h4>Develop Financial Independence</h4><p>Learn to manage your own money and rely less on outside support.</p></div>
+      <div class="matters-item"><i class="ti ti-trending-up"></i><h4>Create Long-Term Wealth</h4><p>Use early income and experience to build habits that last well past graduation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Understanding NIL</div>
+    <h2 class="serif-h" style="font-size:36px">Ways to earn <em>through NIL.</em></h2>
+    <p class="body-copy" style="margin-top:.75rem;max-width:680px">Name, Image, and Likeness gives athletes the ability to earn income from their personal brand through endorsements and more &mdash; while learning entrepreneurship, marketing, and wealth-building at the same time.</p>
+    <div class="income-grid">
+      <div class="income-item"><i class="ti ti-circle-check"></i> Brand Endorsements</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Sponsorships</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Paid Appearances</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Merchandise Sales</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Coaching &amp; Training Services</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Digital Products</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Social Media Content</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Speaking Engagements</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Camps &amp; Clinics</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">The NIL Roadmap</div>
+    <h2 class="serif-h" style="font-size:36px">Start local. <em>Scale nationally.</em></h2>
+    <div class="roadmap-steps">
+      <div class="roadmap-step">
+        <div class="roadmap-num">1</div><h4>Stay Compliant</h4>
+        <ul>
+          <li>Report your NIL activities</li>
+          <li>Keep detailed records</li>
+          <li>Get approval when required</li>
+        </ul>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">2</div><h4>Create a Professional Setup</h4>
+        <ul>
+          <li>Business email</li>
+          <li>Media kit</li>
+          <li>Rate sheet</li>
+        </ul>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">3</div><h4>Build Your Personal Brand</h4>
+        <ul>
+          <li>Find your niche &mdash; performance, lifestyle, leadership, motivation, fashion, or health &amp; wellness</li>
+        </ul>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">4</div><h4>Grow Your Audience</h4>
+        <ul>
+          <li>Focus on engagement</li>
+          <li>Stay consistent</li>
+          <li>Be authentic</li>
+          <li>Build real influence</li>
+        </ul>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">5</div><h4>Start With Local Partnerships</h4>
+        <ul>
+          <li>Gyms</li>
+          <li>Restaurants</li>
+          <li>Local businesses</li>
+          <li>Training facilities</li>
+        </ul>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">6</div><h4>Scale Nationally</h4>
+        <ul>
+          <li>Join NIL marketplaces</li>
+          <li>Pitch to larger brands</li>
+          <li>Seek long-term partnerships</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="two-col">
+      <div>
+        <div class="col-title">Following the Rules</div>
+        <p class="body-copy" style="margin-bottom:1rem">To protect your eligibility and your future:</p>
+        <ul class="nil-check">
+          <li>Talk to your school's compliance office before signing anything</li>
+          <li>Follow NCAA, conference, and college-specific policies</li>
+          <li>Disclose your NIL deals as required</li>
+          <li>Ask questions &mdash; staying informed protects your eligibility</li>
+          <li>Never use your school's marks, logos, or facilities in promotions without written permission</li>
+          <li>Don't accept compensation tied to athletic performance or enrollment</li>
+          <li>Avoid deals in prohibited categories &mdash; alcohol, gambling, tobacco, adult content, and similar industries</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-title">NIL Tax Basics</div>
+        <p class="body-copy" style="margin-bottom:1rem">Always consult a tax professional for guidance specific to you.</p>
+        <ul class="nil-check">
+          <li>1099-NEC reports nonemployee compensation from brand deals</li>
+          <li>1099-K reports payments made through third-party platforms like PayPal or Venmo</li>
+          <li>W-9 gives payers your tax information before they pay you</li>
+          <li>Set aside 25&ndash;35% of every NIL payment for taxes</li>
+          <li>Track all income and expenses year-round, not just at tax time</li>
+          <li>Consider quarterly estimated tax payments to avoid surprises</li>
+          <li>NIL athletes are typically treated as independent contractors, not employees</li>
+          <li>Ordinary and necessary business expenses may be deductible</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Maximize Your Deductions</div>
+    <h2 class="serif-h" style="font-size:36px">Deductible business <em>expenses.</em></h2>
+    <p class="body-copy" style="margin-top:.75rem;max-width:680px">Ordinary and necessary expenses tied to your NIL activity may reduce your taxable income. Always confirm with a tax professional.</p>
+    <div class="income-grid">
+      <div class="income-item"><i class="ti ti-circle-check"></i> Training Equipment</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Travel for Appearances</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Phone &amp; Internet</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Camera &amp; Lighting Equipment</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Website Hosting &amp; Design</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Merchandise Production</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Agent Fees</div>
+      <div class="income-item"><i class="ti ti-circle-check"></i> Gym Memberships</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Protect Yourself</div>
+    <h2 class="serif-h" style="font-size:36px">What most athletes <em>don't know.</em></h2>
+    <div class="pitfall-grid">
+      <div class="pitfall-card"><i class="ti ti-percentage"></i><h4>Agent Fees</h4><p>Agents commonly take 10&ndash;20% of your earnings &mdash; know the cost before you sign.</p></div>
+      <div class="pitfall-card"><i class="ti ti-file-alert"></i><h4>Contract Risks</h4><p>Watch for exclusivity clauses, automatic renewals, ownership language, and long-term rights that outlast the deal.</p></div>
+      <div class="pitfall-card"><i class="ti ti-fingerprint"></i><h4>Protect Your Identity</h4><p>Never give up ownership of your name, image, likeness, or future content &mdash; no matter how good the offer looks.</p></div>
+      <div class="pitfall-card"><i class="ti ti-users"></i><h4>NIL Collectives</h4><p>Most collectives are donor-funded, not guaranteed income &mdash; funding can change year to year.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Wealth-Building Blueprint</div>
+    <h2 class="serif-h" style="font-size:36px">Turn NIL into <em>long-term wealth.</em></h2>
+    <div class="two-col">
+      <ul class="nil-check">
+        <li>Build your personal brand and grow your audience</li>
+        <li>Focus on long-term partnerships over one-off deals</li>
+        <li>Create your own products for ownership and higher margins</li>
+        <li>Build an email list to reach your audience directly</li>
+        <li>Monetize your brand strategically</li>
+        <li>Stay consistent, professional, and patient</li>
+      </ul>
+      <ul class="nil-check">
+        <li>Invest your earnings wisely and save consistently</li>
+        <li>Protect your reputation &mdash; it opens doors long-term</li>
+        <li>Agents are optional; collectives are not the same as NIL deals</li>
+        <li>Understand your school's specific NIL restrictions</li>
+        <li>Protect your income with tax planning and compliance</li>
+        <li>Avoid harmful contracts and protect your rights</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Go Deeper</div>
+    <h2 class="serif-h" style="font-size:36px">Explore more <em>NIL resources.</em></h2>
+    <p class="body-copy" style="margin-top:.75rem;max-width:680px">Members get full access to in-depth guides that walk you through every part of building and protecting your NIL business.</p>
+    <div class="locked-grid">
+      <div class="locked-card"><i class="ti ti-lock-filled"></i><span>How to Build a Personal Brand as an Athlete</span></div>
+      <div class="locked-card"><i class="ti ti-lock-filled"></i><span>How to Set NIL Pricing</span></div>
+      <div class="locked-card"><i class="ti ti-lock-filled"></i><span>LLC vs. Sole Proprietor for NIL Athletes</span></div>
+      <div class="locked-card"><i class="ti ti-lock-filled"></i><span>How to Avoid Bad NIL Contracts</span></div>
+      <div class="locked-card"><i class="ti ti-lock-filled"></i><span>How to Invest NIL Money Safely</span></div>
+      <div class="locked-card"><i class="ti ti-lock-filled"></i><span>NIL Tax Planning Guide</span></div>
+    </div>
+    <a href="library.html" class="btn-ghost-dark" style="margin-top:1.5rem">Unlock Full Access</a>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="eyebrow" style="color:rgba(255,255,255,.7)">Turn Your NIL Opportunity Into Long-Term Wealth</div>
+  <h2>Build your brand. <em style="font-style:italic;color:#fff">Protect your future.</em></h2>
+  <p>Get personalized guidance on building your NIL strategy, staying compliant, and making your opportunity last.</p>
+  <a href="mailto:info@mplpursuits.com?subject=NIL%20Strategy%20Consultation" class="btn-white">Get NIL Guidance</a>
+</section>
+
+<section>
+  <div class="inner">
+    <div class="eyebrow">Free vs. Premium</div>
+    <h2 class="serif-h" style="font-size:36px">What's the <em>difference?</em></h2>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-label">Free Membership</div>
+        <ul>
+          <li>Full access to core educational pages</li>
+          <li>Weekly newsletter</li>
+          <li>Blog access</li>
+        </ul>
+        <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="btn-orange" target="_blank">Join Free</a>
+      </div>
+      <div class="compare-card featured">
+        <div class="compare-badge">Premium</div>
+        <div class="compare-label">Performance Athlete</div>
+        <ul>
+          <li>NIL deal &amp; contract review guidance</li>
+          <li>Personal brand strategy sessions</li>
+          <li>Tax &amp; compliance planning tools</li>
+          <li>Direct access to coaching support</li>
+        </ul>
+        <a href="index.html#membership" class="btn-orange">Upgrade to Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="membership-cta">
+  <div class="cta-wrap">
+    <div class="cta-eyebrow">Join MPL Pursuits</div>
+    <h2 class="cta-heading">Ready to <em>unlock everything?</em></h2>
+    <p class="cta-body">Get full access to lesson content, NIL &amp; transfer guidance, the resource library, coaching systems, and more. Start free or go all in.</p>
+    <div class="pricing-row">
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Free</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-desc">Full access to core educational pages</div>
+        <a href="https://buy.stripe.com/6oUaEZ1Iu6i28CG4oia3u07" class="pricing-btn-ghost" target="_blank">Create Free Account</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier-label">Performance Athlete</div>
+        <div class="pricing-price">$80<span>/mo</span></div>
+        <div class="pricing-desc">Full subpages & tools &mdash; 5% off lessons</div>
+        <a href="https://buy.stripe.com/6oU4gB0Eq8qacSW1c6a3u09" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card pricing-featured">
+        <div class="pricing-badge">Most Popular &middot; Limited Time</div>
+        <div class="pricing-tier-label">Elite Athlete</div>
+        <div class="pricing-price">$150<span>/mo</span></div>
+        <div class="pricing-desc">Complete support system &mdash; 10% off lessons</div>
+        <a href="https://buy.stripe.com/aFa9AVgDobCm2ei2gaa3u08" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-badge">Best Value</div>
+        <div class="pricing-tier-label">Annual Membership</div>
+        <div class="pricing-price"><span style="font-size:15px;text-decoration:line-through;opacity:.45;margin-right:4px">$850</span>$500<span>/yr</span></div>
+        <div class="pricing-desc">Limited time &mdash; regularly $850/yr</div>
+        <a href="https://buy.stripe.com/5kQ5kFbj4ayiaKOcUOa3u0b" class="pricing-btn" target="_blank">Get Started</a>
+      </div>
+    </div>
+    <p class="cta-signin">Already a member? <a href="login.html">Log In &rarr;</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><span class="footer-brand">MPL Pursuits</span><p class="footer-tagline">Premium coaching for athletes.<br>Train smarter. Compete harder.<br>Find your college with confidence.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="coaching.html">Coaching</a><a href="college-route.html">College Route</a><a href="shop.html">Shop</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Contact Us</a><a href="#">FAQ</a><a href="#">Privacy Policy</a></div>
+    <div class="footer-col"><h4>Follow</h4><a href="https://www.instagram.com/mary__profit/" target="_blank">Instagram @mary__profit</a><a href="https://www.tiktok.com/@mary.profit" target="_blank">TikTok @mary.profit</a></div>
+  </div>
+  <div class="footer-copy"><p>&copy; 2026 MPL Pursuits LLC. All rights reserved.</p><p style="font-size:11px;color:#8d8a9c">Built for athletes who want more.</p></div>
+</footer>
+<script>document.getElementById('mobileToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open')});</script>
+<script type="module">
+  import { initPage } from './js/auth.js';
+  initPage({ gate: 'subpage' });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
