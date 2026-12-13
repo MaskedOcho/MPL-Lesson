@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPL Pursuits Membership Sign-Up</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* MPL Pursuits brand: plum-black court, purple cards, burnt-orange actions. Single column form, one card per section. */
+  --bg: #0E0420;
+  --card: #381B65;
+  --card-deep: #24104A;
+  --accent: #D86B2E;
+  --accent-hover: #E97C3F;
+  --text: #FFFFFF;
+  --muted: #97949F;
+  --line: rgba(255,255,255,0.14);
+  --field: #1A0B35;
+  --error: #FF8A80;
+  --ok: #7FD8A6;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 32px 16px 64px;
+}
+.wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: grid; gap: 8px; padding-bottom: 8px; }
+.brand { font-family: var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-size: 15px; font-weight: 700; }
+h1 { font-family: var(--display); font-size: clamp(34px, 6vw, 48px); line-height: 1.05; margin: 0; text-wrap: balance; text-transform: uppercase; }
+.lede { color: var(--muted); margin: 0; max-width: 60ch; }
+.lede strong { color: var(--text); font-weight: 500; }
+
+section.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+section.card.parent { border: 2px solid var(--accent); }
+.card-head { display: flex; align-items: baseline; gap: 12px; }
+.step {
+  font-family: var(--display); font-weight: 700; font-size: 15px;
+  background: var(--accent); color: var(--bg);
+  border-radius: 999px; min-width: 28px; height: 28px;
+  display: inline-grid; place-items: center; flex: none;
+}
+h2 { font-family: var(--display); font-size: 26px; margin: 0; text-transform: uppercase; letter-spacing: 0.02em; }
+.hint { color: var(--muted); font-size: 14px; margin: 0; }
+
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.f { display: grid; gap: 6px; grid-column: span 6; }
+.s3 { grid-column: span 3; }
+.s2 { grid-column: span 2; }
+.s4 { grid-column: span 4; }
+.s6 { grid-column: span 6; }
+.dob { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 8px; }
+input[readonly] { color: var(--muted); background: var(--card-deep); }
+@media (max-width: 560px) { .s3, .s2, .s4 { grid-column: span 6; } }
+
+label { font-weight: 500; font-size: 14px; }
+.req { color: var(--accent); }
+.opt { color: var(--muted); font-weight: 400; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 12px;
+}
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+input::placeholder { color: #6f6a7b; }
+input:focus-visible, select:focus-visible, button:focus-visible, .check input:focus-visible + span {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+.invalid input, .invalid select, .invalid .sig-box { border-color: var(--error); }
+.err { color: var(--error); font-size: 13px; display: none; }
+.invalid .err { display: block; }
+
+.notice {
+  background: var(--card-deep);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+.notice strong { color: var(--accent); }
+
+.check { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 15px; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.check .small { color: var(--muted); font-size: 13px; display: block; margin-top: 2px; }
+.check.invalid span { color: var(--error); }
+.checks { display: grid; gap: 14px; }
+
+.sig-box {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  position: relative;
+  touch-action: none;
+}
+.sig-box canvas { display: block; width: 100%; height: 150px; cursor: crosshair; border-radius: 8px; }
+.sig-line { position: absolute; left: 16px; right: 16px; bottom: 34px; border-bottom: 1px solid #c9c4d4; pointer-events: none; }
+.sig-x { position: absolute; left: 16px; bottom: 38px; color: #9a94a8; font-size: 20px; pointer-events: none; }
+.sig-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+button { font: inherit; cursor: pointer; border-radius: 10px; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); padding: 7px 14px; font-size: 14px; }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn-main {
+  background: var(--accent); color: var(--bg); border: 0;
+  font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 14px 24px; width: 100%;
+}
+.btn-main:hover { background: var(--accent-hover); }
+.btn-main:disabled { opacity: 0.6; cursor: wait; }
+.form-error { color: var(--error); font-size: 14px; text-align: center; min-height: 1.5em; margin: 0; }
+
+.hidden { display: none !important; }
+
+.done { text-align: left; }
+.done h2 { color: var(--ok); }
+.summary { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 15px; margin: 0; }
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; word-break: break-word; }
+
+footer { color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  section.card.parent:not(.hidden) { animation: rise 0.25s ease-out; }
+  @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <div class="brand">MPL Pursuits</div>
+  <h1>Create Your Free Membership</h1>
+  <p class="lede">Get access to member content and updates from MPL Pursuits. <strong>Fields marked * are required.</strong> If the member is under 18, a parent or guardian must complete the parent section and sign.</p>
+</header>
+
+<form id="signup" novalidate>
+
+<!-- 1. Member details -->
+<section class="card" aria-labelledby="h-member">
+  <div class="card-head"><span class="step">1</span><h2 id="h-member">Member Information</h2></div>
+  <div class="grid">
+    <div class="f s3"><label for="firstName">First name <span class="req">*</span></label><input type="text" id="firstName" name="firstName" autocomplete="given-name" required><span class="err">Enter a first name.</span></div>
+    <div class="f s3"><label for="lastName">Last name <span class="req">*</span></label><input type="text" id="lastName" name="lastName" autocomplete="family-name" required><span class="err">Enter a last name.</span></div>
+    <div class="f s3"><label for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required><span class="err">Enter a valid email, like name@example.com.</span></div>
+    <div class="f s3"><label for="phone">Phone number <span class="req">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 555-5555" required><span class="err">Enter a 10-digit phone number.</span></div>
+    <div class="f s4" id="dobWrap"><label id="dobLabel" for="dobM">Date of birth <span class="req">*</span></label>
+      <div class="dob" role="group" aria-labelledby="dobLabel">
+        <select id="dobM" name="birthMonth" aria-label="Birth month" autocomplete="bday-month"><option value="">Month</option></select>
+        <select id="dobD" name="birthDay" aria-label="Birth day" autocomplete="bday-day"><option value="">Day</option></select>
+        <select id="dobY" name="birthYear" aria-label="Birth year" autocomplete="bday-year"><option value="">Year</option></select>
+      </div><span class="err">Choose a valid month, day, and year.</span></div>
+    <div class="f s2"><label for="age">Age</label><input type="text" id="age" name="age" readonly placeholder="Auto" tabindex="-1"></div>
+    <div class="f s6"><label for="gender">Gender <span class="req">*</span></label>
+      <select id="gender" name="gender" required>
+        <option value="">Select one</option>
+        <option>Female</option>
+        <option>Male</option>
+        <option>Non-binary</option>
+        <option>Prefer to self-describe</option>
+        <option>Prefer not to say</option>
+      </select><span class="err">Choose an option.</span></div>
+    <div class="f hidden" id="genderSelfWrap"><label for="genderSelf">Self-described gender <span class="opt">(optional)</span></label><input type="text" id="genderSelf" name="genderSelf"></div>
+  </div>
+  <div class="notice hidden" id="under13Note"><strong>Under 13:</strong> a parent or guardian must fill out this whole form for the child. Use the parent's email and phone number above.</div>
+</section>
+
+<!-- 2. Address -->
+<section class="card" aria-labelledby="h-address">
+  <div class="card-head"><span class="step">2</span><h2 id="h-address">Address</h2></div>
+  <div class="grid">
+    <div class="f s4"><label for="street">Street address <span class="req">*</span></label><input type="text" id="street" name="street" autocomplete="address-line1" required><span class="err">Enter a street address.</span></div>
+    <div class="f s2"><label for="unit">Apt / unit <span class="opt">(optional)</span></label><input type="text" id="unit" name="unit" autocomplete="address-line2"></div>
+    <div class="f s2"><label for="city">City <span class="req">*</span></label><input type="text" id="city" name="city" autocomplete="address-level2" required><span class="err">Enter a city.</span></div>
+    <div class="f s2"><label for="state">State <span class="req">*</span></label>
+      <select id="state" name="state" autocomplete="address-level1" required><option value="">State</option></select><span class="err">Choose a state.</span></div>
+    <div class="f s2"><label for="zip">ZIP code <span class="req">*</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required><span class="err">Enter a 5-digit ZIP code.</span></div>
+  </div>
+</section>
+
+<!-- 3. Parent / guardian (shown when age < 18) -->
+<section class="card parent hidden" id="parentSection" aria-labelledby="h-parent">
+  <div class="card-head"><span class="step">3</span><h2 id="h-parent">Parent or Guardian</h2></div>
+  <p class="hint">Required because the member is under 18. The parent or legal guardian must complete this section.</p>
+  <div class="grid">
+    <div class="f s3"><label for="pFirst">Parent first name <span class="req">*</span></label><input type="text" id="pFirst" name="parentFirstName" autocomplete="off"><span class="err">Enter the parent's first name.</span></div>
+    <div class="f s3"><label for="pLast">Parent last name <span class="req">*</span></label><input type="text" id="pLast" name="parentLastName" autocomplete="off"><span class="err">Enter the parent's last name.</span></div>
+    <div class="f s3"><label for="pEmail">Parent email <span class="req">*</span></label><input type="email" id="pEmail" name="parentEmail" autocomplete="off"><span class="err">Enter a valid email for the parent.</span></div>
+    <div class="f s3"><label for="pPhone">Parent phone <span class="opt">(optional)</span></label><input type="tel" id="pPhone" name="parentPhone" autocomplete="off"></div>
+    <div class="f s4" id="pDobWrap"><label id="pDobLabel" for="pDobM">Parent date of birth <span class="req">*</span></label>
+      <div class="dob" role="group" aria-labelledby="pDobLabel">
+        <select id="pDobM" name="parentBirthMonth" aria-label="Parent birth month"><option value="">Month</option></select>
+        <select id="pDobD" name="parentBirthDay" aria-label="Parent birth day"><option value="">Day</option></select>
+        <select id="pDobY" name="parentBirthYear" aria-label="Parent birth year"><option value="">Year</option></select>
+      </div><span class="err">Enter a valid date. A parent or guardian must be 18 or older.</span></div>
+    <div class="f s2"><label for="pAge">Parent age</label><input type="text" id="pAge" name="parentAge" readonly placeholder="Auto" tabindex="-1"></div>
+    <div class="f s6"><label for="pRel">Relationship to member <span class="req">*</span></label>
+      <select id="pRel" name="parentRelationship">
+        <option value="">Select one</option>
+        <option>Mother</option><option>Father</option><option>Legal guardian</option><option>Other family member with legal custody</option>
+      </select><span class="err">Choose a relationship.</span></div>
+  </div>
+
+  <div class="checks">
+    <div class="check" id="pConsentWrap"><input type="checkbox" id="pConsent" name="parentConsent"><span><label for="pConsent">I am the parent or legal guardian of this member. I give permission for them to join MPL Pursuits, and I agree to the Terms of Use and all MPL Pursuits policies on their behalf and my own. <span class="req">*</span></label></span></div>
+  </div>
+
+  <div class="f" id="sigWrap">
+    <label id="sigLabel">Parent or guardian signature <span class="req">*</span></label>
+    <div class="sig-box" aria-labelledby="sigLabel">
+      <canvas id="sig" role="img" aria-label="Signature area. Sign with your mouse or finger."></canvas>
+      <span class="sig-x">✕</span><span class="sig-line"></span>
+    </div>
+    <div class="sig-tools">
+      <span class="hint">Sign with your mouse or finger.</span>
+      <button type="button" class="btn-ghost" id="sigClear">Clear signature</button>
+    </div>
+    <span class="err">Please sign in the box above.</span>
+  </div>
+  <div class="grid">
+    <div class="f s4"><label for="pSigName">Type your full name <span class="req">*</span></label><input type="text" id="pSigName" name="parentSignatureName" autocomplete="off"><span class="err">Type your full legal name.</span></div>
+    <div class="f s2"><label for="sigDate">Date</label><input type="text" id="sigDate" name="signatureDate" readonly></div>
+  </div>
+</section>
+
+<!-- 4. Login -->
+<section class="card" aria-labelledby="h-login">
+  <div class="card-head"><span class="step" id="loginStep">3</span><h2 id="h-login">Create Your Login</h2></div>
+  <div class="notice"><strong>No password needed.</strong> When you submit, we'll email you a private access key. Use it to log in at mplpursuits.com. If you're under 18, we'll send it to your parent or guardian too.</div>
+  <div class="grid">
+    <div class="f s3"><label for="ig">Instagram username <span class="opt">(optional)</span></label><input type="text" id="ig" name="instagram" placeholder="@username"></div>
+    <div class="f s3"><label for="fb">Facebook name <span class="opt">(optional)</span></label><input type="text" id="fb" name="facebook"></div>
+  </div>
+  <p class="hint">Adding your Instagram or Facebook name lets us match your follows to your racquet giveaway entries.</p>
+</section>
+
+<!-- 5. Consent -->
+<section class="card" aria-labelledby="h-consent">
+  <div class="card-head"><span class="step" id="consentStep">4</span><h2 id="h-consent">Consent &amp; Agreements</h2></div>
+  <div class="checks">
+    <div class="check" id="termsWrap"><input type="checkbox" id="terms" name="agreeTerms"><span><label for="terms">I have read and agree to the MPL Pursuits <strong>Terms of Use</strong>, <strong>Privacy Policy</strong>, <strong>Refund &amp; Cancellation Policy</strong>, <strong>Medical, Rehabilitation, Fitness &amp; Liability Disclaimer</strong>, and <strong>Copyright, License &amp; Use Policy</strong>. <span class="req">*</span></label><span class="small">Read the full policies at mplpursuits.com.</span></span></div>
+    <div class="check" id="accurateWrap"><input type="checkbox" id="accurate" name="infoAccurate"><span><label for="accurate">The information I entered is true and correct. <span class="req">*</span></label></span></div>
+    <div class="check"><input type="checkbox" id="emailOpt" name="emailUpdates" checked><span><label for="emailOpt">Send me emails about programs, products, and offers. <span class="opt">(optional)</span></label><span class="small">Unsubscribe any time.</span></span></div>
+    <div class="check"><input type="checkbox" id="smsOpt" name="textUpdates" checked><span><label for="smsOpt">Send me text messages about programs and offers. <span class="opt">(optional)</span></label><span class="small">Message and data rates may apply. Reply STOP to opt out.</span></span></div>
+  </div>
+</section>
+
+<p class="form-error" id="formError" role="alert"></p>
+<button type="submit" class="btn-main" id="submitBtn">Create My Membership</button>
+</form>
+
+<section class="card done hidden" id="done" aria-live="polite">
+  <h2>You're in!</h2>
+  <p class="hint" id="doneMsg">Welcome to MPL Pursuits. Check your email for your access key, then log in at <a href="login.html" style="color:var(--accent)">mplpursuits.com/login</a>. Here is what was submitted:</p>
+  <dl class="summary" id="summary"></dl>
+  <button type="button" class="btn-ghost" id="again">Start a new sign-up</button>
+</section>
+
+<footer>MPL Pursuits LLC · info@mplpursuits.com · mplpursuits.com</footer>
+</main>
+
+<script>
+// ===== Paste your Google Apps Script Web App URL here (ends in /exec) =====
+const SIGNUP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyH7pgLpXIKKIJeNguaKyGLnVcBTUWSiYeUybrwf5CDfcHf5gMznqPJqIZKfilsedFmFQ/exec";
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const states = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
+  const stateSel = $("state");
+  states.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; stateSel.appendChild(o); });
+
+  const today = new Date();
+  $("sigDate").value = today.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  // Gender self-describe
+  $("gender").addEventListener("change", e => {
+    $("genderSelfWrap").classList.toggle("hidden", e.target.value !== "Prefer to self-describe");
+  });
+
+  // Date of birth pickers
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function fillDob(prefix, minYearsOld) {
+    const m = $(prefix + "M"), d = $(prefix + "D"), y = $(prefix + "Y");
+    months.forEach((name, i) => { const o = document.createElement("option"); o.value = i + 1; o.textContent = name; m.appendChild(o); });
+    for (let i = 1; i <= 31; i++) { const o = document.createElement("option"); o.value = i; o.textContent = i; d.appendChild(o); }
+    for (let yr = today.getFullYear() - minYearsOld; yr >= today.getFullYear() - 110; yr--) { const o = document.createElement("option"); o.value = yr; o.textContent = yr; y.appendChild(o); }
+  }
+  // returns {date, age} or null if incomplete/invalid
+  function readDob(prefix) {
+    const m = parseInt($(prefix + "M").value, 10), d = parseInt($(prefix + "D").value, 10), y = parseInt($(prefix + "Y").value, 10);
+    if (!m || !d || !y) return null;
+    const dt = new Date(y, m - 1, d);
+    if (dt.getMonth() !== m - 1 || dt.getDate() !== d || dt > today) return null;
+    let age = today.getFullYear() - y;
+    if (today.getMonth() < m - 1 || (today.getMonth() === m - 1 && today.getDate() < d)) age--;
+    return { age, text: months[m - 1] + " " + d + ", " + y };
+  }
+  fillDob("dob", 0);
+  fillDob("pDob", 18);
+  function showAge(prefix, ageId) {
+    const r = readDob(prefix);
+    $(ageId).value = r ? String(r.age) : "";
+  }
+  ["dobM","dobD","dobY"].forEach(id => $(id).addEventListener("change", () => { showAge("dob", "age"); updateMinor(); }));
+  ["pDobM","pDobD","pDobY"].forEach(id => $(id).addEventListener("change", () => showAge("pDob", "pAge")));
+
+  // Minor logic
+  function isMinor() { const a = parseInt($("age").value, 10); return !isNaN(a) && a < 18; }
+  function updateMinor() {
+    const a = parseInt($("age").value, 10);
+    const minor = isMinor();
+    $("parentSection").classList.toggle("hidden", !minor);
+    $("under13Note").classList.toggle("hidden", !( !isNaN(a) && a < 13));
+    $("loginStep").textContent = minor ? "4" : "3";
+    $("consentStep").textContent = minor ? "5" : "4";
+    if (minor) setTimeout(sizeCanvas, 0);
+  }
+
+  // Signature pad
+  const canvas = $("sig");
+  const ctx = canvas.getContext("2d");
+  let drawing = false, hasInk = false, last = null;
+  function sizeCanvas() {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width) return;
+    const dpr = window.devicePixelRatio || 1;
+    const prev = hasInk ? canvas.toDataURL() : null;
+    canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0E0420";
+    if (prev) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = prev; }
+  }
+  window.addEventListener("resize", sizeCanvas);
+  function pos(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  canvas.addEventListener("pointerdown", e => { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last.x, last.y, 1.1, 0, Math.PI * 2); ctx.fillStyle = "#0E0420"; ctx.fill(); hasInk = true; });
+  canvas.addEventListener("pointermove", e => {
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p; hasInk = true;
+    $("sigWrap").classList.remove("invalid");
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => canvas.addEventListener(ev, () => { drawing = false; }));
+  $("sigClear").addEventListener("click", () => { ctx.clearRect(0, 0, canvas.width, canvas.height); hasInk = false; });
+
+  // Validation helpers
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  const digits = v => v.replace(/\D/g, "");
+  function mark(id, ok) {
+    const el = $(id); const wrap = el.closest(".f, .check") || el.parentElement;
+    wrap.classList.toggle("invalid", !ok);
+    return ok;
+  }
+  // clear error on edit
+  document.querySelectorAll("input, select").forEach(el => {
+    el.addEventListener("input", () => { const w = el.closest(".f, .check"); if (w) w.classList.remove("invalid"); });
+    el.addEventListener("change", () => { const w = el.closest(".f, .check"); if (w) w.classList.remove("invalid"); });
+  });
+
+  function validate() {
+    const checks = [];
+    const v = id => $(id).value.trim();
+    checks.push(mark("firstName", v("firstName").length > 0));
+    checks.push(mark("lastName", v("lastName").length > 0));
+    checks.push(mark("email", emailOk(v("email"))));
+    const ph = digits(v("phone"));
+    checks.push(mark("phone", ph.length === 10 || (ph.length === 11 && ph[0] === "1")));
+    const dob = readDob("dob");
+    const dobOk = !!dob && dob.age >= 5 && dob.age <= 110;
+    $("dobWrap").classList.toggle("invalid", !dobOk); checks.push(dobOk);
+    checks.push(mark("gender", v("gender") !== ""));
+    checks.push(mark("street", v("street").length > 0));
+    checks.push(mark("city", v("city").length > 0));
+    checks.push(mark("state", v("state") !== ""));
+    checks.push(mark("zip", /^\d{5}(-\d{4})?$/.test(v("zip"))));
+
+    if (isMinor()) {
+      checks.push(mark("pFirst", v("pFirst").length > 0));
+      checks.push(mark("pLast", v("pLast").length > 0));
+      checks.push(mark("pEmail", emailOk(v("pEmail"))));
+      const pdob = readDob("pDob");
+      const pOk = !!pdob && pdob.age >= 18;
+      $("pDobWrap").classList.toggle("invalid", !pOk); checks.push(pOk);
+      checks.push(mark("pRel", v("pRel") !== ""));
+      checks.push(mark("pConsent", $("pConsent").checked));
+      $("sigWrap").classList.toggle("invalid", !hasInk); checks.push(hasInk);
+      checks.push(mark("pSigName", v("pSigName").split(/\s+/).filter(Boolean).length >= 2));
+    }
+
+    checks.push(mark("terms", $("terms").checked));
+    checks.push(mark("accurate", $("accurate").checked));
+    return checks.every(Boolean);
+  }
+
+  // Everything that goes to the Google Sheet. Members log in with the
+  // access key the Apps Script emails them, so no password is collected.
+  function buildPayload() {
+    const v = id => $(id).value.trim();
+    const minor = isMinor();
+    const dob = readDob("dob");
+    const pdob = minor ? readDob("pDob") : null;
+    return {
+      firstName: v("firstName"), lastName: v("lastName"),
+      email: v("email"), phone: v("phone"),
+      dob: dob ? dob.text : "", age: v("age"),
+      gender: v("gender"), genderSelf: v("gender") === "Prefer to self-describe" ? v("genderSelf") : "",
+      street: v("street"), unit: v("unit"), city: v("city"), state: v("state"), zip: v("zip"),
+      isMinor: minor ? "Yes" : "No",
+      parentFirstName: minor ? v("pFirst") : "", parentLastName: minor ? v("pLast") : "",
+      parentEmail: minor ? v("pEmail") : "", parentPhone: minor ? v("pPhone") : "",
+      parentDob: pdob ? pdob.text : "", parentAge: minor ? v("pAge") : "",
+      parentRelationship: minor ? v("pRel") : "",
+      parentConsent: minor && $("pConsent").checked ? "Yes" : (minor ? "No" : ""),
+      parentSignatureName: minor ? v("pSigName") : "",
+      signatureDate: minor ? v("sigDate") : "",
+      signatureImage: minor && hasInk ? canvas.toDataURL("image/png") : "",
+      instagram: v("ig"), facebook: v("fb"),
+      agreeTerms: $("terms").checked ? "Yes" : "No",
+      infoAccurate: $("accurate").checked ? "Yes" : "No",
+      emailUpdates: $("emailOpt").checked ? "Yes" : "No",
+      textUpdates: $("smsOpt").checked ? "Yes" : "No"
+    };
+  }
+
+  $("signup").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!validate()) {
+      $("formError").textContent = "Some required information is missing or needs fixing. Check the fields marked in red.";
+      const first = document.querySelector(".invalid");
+      if (first) { first.scrollIntoView({ behavior: "smooth", block: "center" }); const inp = first.querySelector("input, select"); if (inp) inp.focus({ preventScroll: true }); }
+      return;
+    }
+    $("formError").textContent = "";
+
+    // Send to Google Sheets
+    const btn = $("submitBtn");
+    btn.disabled = true; btn.textContent = "Creating your membership…";
+    try {
+      if (!/^https:\/\/script\.google\.com\//.test(SIGNUP_SCRIPT_URL)) throw new Error("Sign-up isn't connected yet.");
+      await fetch(SIGNUP_SCRIPT_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(buildPayload()) });
+    } catch (err) {
+      btn.disabled = false; btn.textContent = "Create My Membership";
+      $("formError").textContent = "We couldn't submit your sign-up. Check your connection and try again, or email info@mplpursuits.com.";
+      return;
+    }
+    btn.disabled = false; btn.textContent = "Create My Membership";
+
+    const v = id => $(id).value.trim();
+    const rows = [
+      ["Name", v("firstName") + " " + v("lastName")],
+      ["Email", v("email")],
+      ["Phone", v("phone")],
+      ["Date of birth", readDob("dob").text + " (age " + v("age") + ")"],
+      ["Gender", v("gender") === "Prefer to self-describe" && v("genderSelf") ? v("genderSelf") : v("gender")],
+      ["Address", [v("street"), v("unit")].filter(Boolean).join(", ") + ", " + v("city") + ", " + v("state") + " " + v("zip")]
+    ];
+    if (isMinor()) {
+      rows.push(["Parent / guardian", v("pFirst") + " " + v("pLast") + " (" + v("pRel") + ")"]);
+      rows.push(["Parent date of birth", readDob("pDob").text + " (age " + v("pAge") + ")"]);
+      rows.push(["Parent email", v("pEmail")]);
+      if (v("pPhone")) rows.push(["Parent phone", v("pPhone")]);
+      rows.push(["Signed", v("pSigName") + " on " + v("sigDate")]);
+    }
+    if (v("ig")) rows.push(["Instagram", v("ig")]);
+    if (v("fb")) rows.push(["Facebook", v("fb")]);
+    rows.push(["Agreed to policies", "Yes"]);
+    rows.push(["Email updates", $("emailOpt").checked ? "Yes" : "No"]);
+    rows.push(["Text updates", $("smsOpt").checked ? "Yes" : "No"]);
+    const dl = $("summary"); dl.innerHTML = "";
+    rows.forEach(([k, val]) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = val; dl.append(dt, dd); });
+    $("signup").classList.add("hidden");
+    $("done").classList.remove("hidden");
+    $("done").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("again").addEventListener("click", () => {
+    $("signup").reset(); ctx.clearRect(0, 0, canvas.width, canvas.height); hasInk = false;
+    $("sigDate").value = today.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    updateMinor(); $("genderSelfWrap").classList.add("hidden");
+    $("done").classList.add("hidden"); $("signup").classList.remove("hidden");
+    window.scrollTo({ top: 0 });
+  });
+
+  updateMinor();
+})();
+</script>
+</body>
+</html>
