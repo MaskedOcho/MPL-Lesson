@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FAQ &mdash; MPL Pursuits</title>
+<meta name="description" content="Answers to common questions about MPL Pursuits memberships, coaching, college recruiting, giveaways, billing and your information."/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+  /* FAQ — topic jump links */
+  .faq-topics{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:0 auto 3rem;max-width:820px}
+  .faq-topics a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#332a3d;text-decoration:none;border:0.5px solid #cabfd6;background:#fff;padding:8px 14px;transition:all .2s}
+  .faq-topics a:hover{border-color:var(--gold);color:var(--gold-dk)}
+
+  /* FAQ — question rows */
+  .faq-group{margin-bottom:3rem;scroll-margin-top:96px}
+  .faq-group h2{font-family:var(--serif);font-size:clamp(26px,3vw,36px);font-weight:300;color:#241c30;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:0.5px solid var(--border)}
+  .faq-item{background:#fff;border:0.5px solid var(--border);box-shadow:0 2px 10px rgba(20,15,30,.05);margin-bottom:.6rem}
+  .faq-item summary{list-style:none;cursor:pointer;padding:1.1rem 3rem 1.1rem 1.4rem;position:relative;font-size:15px;font-weight:500;color:#241c30;line-height:1.5}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:'+';position:absolute;right:1.4rem;top:50%;transform:translateY(-50%);font-size:22px;font-weight:300;color:var(--gold)}
+  .faq-item[open] summary::after{content:'\2013'}
+  .faq-item summary:hover{color:var(--gold-dk)}
+  .faq-item summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .faq-a{padding:0 1.4rem 1.2rem}
+  .faq-a p{font-size:14px;color:#332a3d;line-height:1.85;margin-bottom:.8rem}
+  .faq-a p:last-child{margin-bottom:0}
+  .faq-a ul,.faq-a ol{padding-left:1.25rem;margin-bottom:.8rem}
+  .faq-a li{font-size:14px;color:#332a3d;line-height:1.8;margin-bottom:.4rem}
+  .faq-a a{color:var(--gold-dk);font-weight:500}
+  .faq-a a:hover{color:var(--purple)}
+
+  /* FAQ — membership price table */
+  .faq-table-wrap{overflow-x:auto;margin-bottom:.8rem}
+  .faq-table{width:100%;border-collapse:collapse;font-size:13px;color:#332a3d;min-width:520px}
+  .faq-table th{text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#8a7a9c;font-weight:500;padding:.6rem .75rem;border-bottom:1px solid var(--border)}
+  .faq-table td{padding:.75rem;border-bottom:0.5px solid var(--border);vertical-align:top;line-height:1.6}
+  .faq-table td:first-child{font-weight:500;color:#241c30;white-space:nowrap}
+  .faq-table td:nth-child(2){white-space:nowrap}
+  @media(max-width:600px){
+    .faq-table{min-width:0}
+    .faq-table thead{display:none}
+    .faq-table,.faq-table tbody,.faq-table tr,.faq-table td{display:block;width:100%}
+    .faq-table tr{padding:.9rem 0;border-bottom:0.5px solid var(--border)}
+    .faq-table td{border:0;padding:.15rem 0;white-space:normal!important}
+    .faq-table td:nth-child(2){color:var(--gold-dk);font-weight:500}
+  }
+  .faq-tag{display:inline-block;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-dk);margin-left:4px}
+
+  .faq-contact{text-align:center;padding-top:1rem}
+  .faq-contact p{font-size:14px;color:#4a3f57;margin-bottom:1.25rem}
+</style>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/global.css"/>
+<script src="js/global.js" defer></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="https://static.wixstatic.com/media/b7e516_99231caa7062431793f915762ea6c81d~mv2.png/v1/fill/w_96,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MPL%20LOGO%20%20(1).png" alt="MPL Pursuits Logo"/>
+  </a>
+  <button class="nav-mobile-toggle" id="mobileToggle">&#9776;</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="tennis.html">Tennis</a></li>
+    <li><a href="athlete-development.html">Athlete Development</a></li>
+    <li><a href="college-route.html">College Route</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="coaching.html">Coaching</a></li>
+    <li><a href="shop.html">Shop</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-account" id="navAccount"></div>
+  </div>
+</nav>
+
+<div class="page-hero page-hero--center">
+  <div class="page-hero-inner">
+    <div class="eyebrow" style="color:#8d8a9c">Support</div>
+    <h1>Frequently Asked <em>Questions</em></h1>
+    <p class="page-hero-sub">Got a question about training, memberships, college recruiting or our programs? Start here. If you don't see your answer, email us at <a href="mailto:info@mplpursuits.com" style="color:var(--gold)">info@mplpursuits.com</a> and we'll get back to you.</p>
+  </div>
+</div>
+
+<section>
+<div class="content-wrap">
+
+  <div class="faq-topics" role="navigation" aria-label="FAQ topics">
+    <a href="#about">About</a>
+    <a href="#memberships">Memberships &amp; Pricing</a>
+    <a href="#program">12-Week Program</a>
+    <a href="#coaching">Virtual Coaching</a>
+    <a href="#college">College Recruiting</a>
+    <a href="#shop">Library &amp; Shop</a>
+    <a href="#giveaways">Giveaways</a>
+    <a href="#billing">Billing &amp; Account</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="faq-group" id="about">
+    <h2>About MPL Pursuits</h2>
+    <details class="faq-item"><summary>What is MPL Pursuits?</summary><div class="faq-a">
+      <p>MPL Pursuits is a tennis athlete development and college recruiting company. We give athletes and their families clarity, tools and direction for training, competing and pursuing college athletics, through virtual coaching, video analysis, structured programs and an online library of drills and resources.</p>
+    </div></details>
+    <details class="faq-item"><summary>Who is behind MPL Pursuits?</summary><div class="faq-a">
+      <p>MPL Pursuits was founded by Mary Lewis, a former professional tennis player with singles and doubles rankings. Mary has coached at the college level as an assistant coach at Michigan State University, so she knows college recruiting from both sides of the table: as an athlete and as a coach.</p>
+    </div></details>
+    <details class="faq-item"><summary>Who is MPL Pursuits for?</summary><div class="faq-a">
+      <p>Junior and high school players who want to compete at a higher level, athletes who want to play college tennis, and parents who want a clear plan for their child's development and recruiting. Our resources work for players at many levels, and coaching is tailored to each athlete.</p>
+    </div></details>
+    <details class="faq-item"><summary>Do I have to live in Texas to work with you?</summary><div class="faq-a">
+      <p>No. Virtual coaching and our online membership are available to athletes anywhere in the world. All you need is an internet connection and a way to record video of your play.</p>
+    </div></details>
+    <details class="faq-item"><summary>Is MPL Pursuits only about tennis?</summary><div class="faq-a">
+      <p>Tennis is our focus, but much of what we teach (mental performance, nutrition and recovery, practice planning and the college recruiting process) carries over to athletes in other sports.</p>
+    </div></details>
+  </div>
+
+  <!-- MEMBERSHIPS -->
+  <div class="faq-group" id="memberships">
+    <h2>Memberships &amp; Pricing</h2>
+    <details class="faq-item"><summary>What membership options do you offer?</summary><div class="faq-a">
+      <div class="faq-table-wrap">
+        <table class="faq-table">
+          <thead><tr><th>Plan</th><th>Price</th><th>What's included</th></tr></thead>
+          <tbody>
+            <tr><td>Free Membership</td><td>$0</td><td>Core educational pages, weekly newsletter and blog access</td></tr>
+            <tr><td>Performance Athlete</td><td>$80/month</td><td>Premium subpages, 25% of the Video &amp; Drill Library, College Route premium access, NIL / transfer portal / recruiting tools, 5% off lessons</td></tr>
+            <tr><td>Elite Athlete<span class="faq-tag">Most popular</span></td><td>$150/month</td><td>Everything in Performance Athlete, plus the full Video &amp; Drill Library, downloadable PDFs and practice plans, early access to new resources, 10% off lessons</td></tr>
+            <tr><td>Annual Membership<span class="faq-tag">Best value</span></td><td>$500/year<br><span style="color:#8a7a9c;font-size:12px">(regularly $850)</span></td><td>Everything in Elite Athlete, 10% off lessons, billed once a year</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></details>
+    <details class="faq-item"><summary>Is the free membership really free?</summary><div class="faq-a">
+      <p>Yes. You just create a login. There's no credit card required and no time limit. It's the easiest way to try our content and get the weekly newsletter. <a href="signup.html">Create your free membership</a>.</p>
+    </div></details>
+    <details class="faq-item"><summary>Which membership should I choose?</summary><div class="faq-a">
+      <p>Start with the free membership if you're just exploring. Choose Performance Athlete if you're focused on the college recruiting process and want recruiting tools. Choose Elite Athlete if you want the full drill library and practice plans to train with every week. The Annual Membership gives you everything in Elite for a full year at the lowest price.</p>
+    </div></details>
+    <details class="faq-item"><summary>Can I upgrade or downgrade my plan?</summary><div class="faq-a">
+      <p>Yes. You can change plans at any time. Upgrades take effect immediately; downgrades take effect at the next billing date.</p>
+    </div></details>
+    <details class="faq-item"><summary>Do members get discounts on lessons?</summary><div class="faq-a">
+      <p>Yes. Performance Athlete members get 5% off lessons, and Elite and Annual members get 10% off.</p>
+    </div></details>
+  </div>
+
+  <!-- 12-WEEK PROGRAM -->
+  <div class="faq-group" id="program">
+    <h2>12-Week Competitive Performance Program</h2>
+    <details class="faq-item"><summary>What is the 12-Week Competitive Performance Program?</summary><div class="faq-a">
+      <p>A structured, 12-week training plan built to help competitive players raise their level. It covers technical skills, footwork and conditioning, match strategy, mental performance, and nutrition and recovery, organized week by week so you always know what to work on.</p>
+    </div></details>
+    <details class="faq-item"><summary>How much does it cost?</summary><div class="faq-a">
+      <p>The program is $250. It's currently available at a presale price of $117.</p>
+    </div></details>
+    <details class="faq-item"><summary>Who is the program for?</summary><div class="faq-a">
+      <p>Players who compete (or want to start competing) in tournaments, high school or college tennis, and who are ready to follow a consistent weekly plan.</p>
+    </div></details>
+    <details class="faq-item"><summary>Do I need a membership to buy the program?</summary><div class="faq-a">
+      <p>No. The program is a one-time purchase, and you can buy it without a paid membership.</p>
+    </div></details>
+    <details class="faq-item"><summary>How do I access it after I buy?</summary><div class="faq-a">
+      <p>After checkout you'll get access in your account / by email, and you keep access after the 12 weeks end.</p>
+    </div></details>
+  </div>
+
+  <!-- COACHING -->
+  <div class="faq-group" id="coaching">
+    <h2>Virtual Coaching &amp; Video Analysis</h2>
+    <details class="faq-item"><summary>How does virtual coaching work?</summary><div class="faq-a">
+      <p>You send us video of your practice or matches, and we give you personalized feedback on technique, footwork, tactics and decision-making. Sessions are tailored to your level and goals, so you can train with expert guidance from wherever you are.</p>
+    </div></details>
+    <details class="faq-item"><summary>What should I film?</summary><div class="faq-a">
+      <p>A mix of practice and live points works best. Film from behind the baseline or from the side so your whole body and the ball are visible.</p>
+    </div></details>
+    <details class="faq-item"><summary>What else is included in coaching support?</summary><div class="faq-a">
+      <p>Depending on your needs, coaching can include structured practice planning, pre-match preparation, post-match analysis, injury prevention and recovery guidance, and mental conditioning based on sports psychology.</p>
+    </div></details>
+    <details class="faq-item"><summary>Do you offer in-person lessons?</summary><div class="faq-a">
+      <p>We are not currently offering in-person sessions, but this will be offered at a later date in Irving, Texas.</p>
+    </div></details>
+    <details class="faq-item"><summary>How do I book a session?</summary><div class="faq-a">
+      <p>Visit the Coaching page on our site or email <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a>. <a href="coaching.html">Book Coaching Here</a></p>
+    </div></details>
+  </div>
+
+  <!-- COLLEGE -->
+  <div class="faq-group" id="college">
+    <h2>College Recruiting (College Route)</h2>
+    <details class="faq-item"><summary>What is College Route?</summary><div class="faq-a">
+      <p>College Route is our guide to the college recruiting process. It walks athletes and families through each stage, from building a target list of schools to contacting coaches and making a decision, so the process feels clear instead of overwhelming. <a href="college-route.html">Explore College Route</a></p>
+    </div></details>
+    <details class="faq-item"><summary>When should my child start the recruiting process?</summary><div class="faq-a">
+      <p>The earlier the better. Many families start preparing in 9th or 10th grade, so there is time to build a results record, a video and a list of schools before NCAA contact rules allow coaches to reach out. Rules differ by division and change over time, so check the current NCAA calendar for your sport.</p>
+    </div></details>
+    <details class="faq-item"><summary>Can you help with NCAA, NAIA and junior college options?</summary><div class="faq-a">
+      <p>Yes. We help you understand the different levels of college tennis and find schools that fit your playing level, academics, budget and goals.</p>
+    </div></details>
+    <details class="faq-item"><summary>What are the college email templates?</summary><div class="faq-a">
+      <p>Ready-to-use email templates for contacting college coaches: first introductions, follow-ups, tournament updates and more. They help you write professional, personal messages that get noticed.</p>
+    </div></details>
+    <details class="faq-item"><summary>Do you help with NIL and the transfer portal?</summary><div class="faq-a">
+      <p>Yes. Performance Athlete, Elite and Annual members get access to our NIL, transfer portal and recruiting tools.</p>
+    </div></details>
+    <details class="faq-item"><summary>Can you guarantee a scholarship or a roster spot?</summary><div class="faq-a">
+      <p>No one can honestly guarantee that. What we do is give you a clear plan, the right tools and expert guidance so you have the best possible chance of finding the right college fit.</p>
+    </div></details>
+  </div>
+
+  <!-- SHOP -->
+  <div class="faq-group" id="shop">
+    <h2>Library, Shop &amp; Digital Products</h2>
+    <details class="faq-item"><summary>What's in the Video &amp; Drill Library?</summary><div class="faq-a">
+      <p>A collection of training videos and drills covering strokes, footwork, conditioning and match play. Performance Athlete members get access to 25% of the library, and Elite and Annual members get the full library.</p>
+    </div></details>
+    <details class="faq-item"><summary>What can I buy in the Shop?</summary><div class="faq-a">
+      <p>Digital products such as the 12-Week Competitive Performance Program, college email templates, downloadable practice plans, and other training guides. <a href="shop.html">Visit the Shop</a></p>
+    </div></details>
+    <details class="faq-item"><summary>How do I receive digital products?</summary><div class="faq-a">
+      <p>Digital products are available to download right after checkout and are also sent to the email you used to order.</p>
+    </div></details>
+    <details class="faq-item"><summary>Can I share my purchases with teammates?</summary><div class="faq-a">
+      <p>Purchases and memberships are for the individual buyer's personal use. Teams and clubs interested in group access can email <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a>.</p>
+    </div></details>
+  </div>
+
+  <!-- GIVEAWAYS -->
+  <div class="faq-group" id="giveaways">
+    <h2>Giveaways</h2>
+    <details class="faq-item"><summary>Does MPL Pursuits run giveaways?</summary><div class="faq-a">
+      <p>Yes. From time to time, we run free giveaways for our community. Each giveaway has its own Official Rules on mplpursuits.com, and those rules are what count.</p>
+    </div></details>
+    <details class="faq-item"><summary>Do I need to buy anything to enter?</summary><div class="faq-a">
+      <p>No. No purchase or payment of any kind is needed to enter or win, and buying something will not improve your chances. Memberships, lessons, digital products and other purchases do not earn entries.</p>
+    </div></details>
+    <details class="faq-item"><summary>How do I enter?</summary><div class="faq-a">
+      <p>Every way to enter is free. For the current racquet giveaway, you can earn:</p>
+      <ol>
+        <li><strong>Free online membership (+1 entry):</strong> sign up at <a href="signup.html">mplpursuits.com</a>. You'll never be asked for payment information to enter.</li>
+        <li><strong>Follow on Instagram (+1 entry):</strong> follow @mpl.pursuits.</li>
+        <li><strong>Follow on Facebook (+1 entry):</strong> follow the MPL Pursuits LLC page. Sharing the giveaway on your personal Facebook profile does not earn entries.</li>
+        <li><strong>Instagram bonus (+1 entry per day):</strong> tag a friend in the comments of the official giveaway post, reshare the post, or post it to your Instagram Story and tag @mpl.pursuits. You can earn no more than one bonus entry per day this way.</li>
+      </ol>
+      <p>To get credit for the Instagram and Facebook entries, add your Instagram username and/or Facebook name to your entry form or membership profile so we can match your entries to you. You need to still be following our accounts when the winner is drawn.</p>
+    </div></details>
+    <details class="faq-item"><summary>Are there limits on entries?</summary><div class="faq-a">
+      <p>Yes. One entry per person for each of the first three methods, plus up to one bonus entry per day on Instagram. For bonus entries, your Instagram account must be public (or we must otherwise be able to see your post), and only tag real people you know who are 13 or older. Entries made with multiple email addresses, fake accounts, bots or other automated tools will be disqualified.</p>
+    </div></details>
+    <details class="faq-item"><summary>Who can enter?</summary><div class="faq-a">
+      <p>Legal residents of the 50 United States and the District of Columbia. Employees and contractors of MPL Pursuits LLC, their immediate family members and people living in their household cannot enter.</p>
+    </div></details>
+    <details class="faq-item"><summary>Can kids enter?</summary><div class="faq-a">
+      <p>Yes, with a parent's or legal guardian's consent.</p>
+      <ul>
+        <li><strong>Ages 13 to 17:</strong> a parent or guardian must give consent, which means they agree to the Official Rules on the minor's behalf.</li>
+        <li><strong>Under 13:</strong> a parent or guardian must complete every entry for the child. Instagram and Facebook entries must come from the parent's or guardian's own account, because both platforms require users to be at least 13.</li>
+        <li><strong>If a minor wins:</strong> the prize is awarded in the minor's name to the parent or guardian, who must sign any required forms.</li>
+      </ul>
+    </div></details>
+    <details class="faq-item"><summary>How is the winner chosen?</summary><div class="faq-a">
+      <p>The winner is picked in a random drawing from all eligible entries on or about the winner announcement date in the Official Rules. Your odds depend on how many eligible entries we receive.</p>
+    </div></details>
+    <details class="faq-item"><summary>How will the winner be contacted?</summary><div class="faq-a">
+      <p>By email and/or a direct message from our official @mpl.pursuits Instagram account or MPL Pursuits LLC Facebook page. The winner has seven (7) days to reply with a shipping address; for a minor, the parent or guardian must reply. The winner (or their parent or guardian) may be asked to sign a statement confirming eligibility. If we don't hear back in time, the winner can't be reached or is found ineligible, an alternate winner may be drawn.</p>
+    </div></details>
+    <details class="faq-item"><summary>How do I know a message is really from you?</summary><div class="faq-a">
+      <p>We will never ask you to pay a fee, give a credit card or bank number, or click a link outside mplpursuits.com to claim a prize. Messages from any other account claiming to be MPL Pursuits are not from us.</p>
+    </div></details>
+    <details class="faq-item"><summary>Will you announce the winner publicly?</summary><div class="faq-a">
+      <p>Only with permission. With the winner's permission (and a parent's or guardian's permission for a minor), we may share the winner's first name, last initial and state on our website and social media. We never publish a minor's full name, photo or school without written permission from a parent or guardian.</p>
+    </div></details>
+    <details class="faq-item"><summary>What happens to my information when I enter?</summary><div class="faq-a">
+      <p>We use it to run the giveaway and contact the winner. If you signed up for the membership or agreed to receive emails, we'll also send you updates, and you can unsubscribe at any time. We never sell your personal information. Your information is handled under our Privacy Policy.</p>
+    </div></details>
+    <details class="faq-item"><summary>Is the giveaway run by Instagram or Facebook?</summary><div class="faq-a">
+      <p>No. Our giveaways are not sponsored, endorsed, run by or associated with Instagram, Facebook or Meta Platforms, Inc.</p>
+    </div></details>
+    <details class="faq-item"><summary>Where can I read the full rules?</summary><div class="faq-a">
+      <p>See the Official Rules for each giveaway on mplpursuits.com. If anything in this FAQ differs from the Official Rules, the Official Rules apply. Questions? Email <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a>.</p>
+    </div></details>
+  </div>
+
+  <!-- BILLING -->
+  <div class="faq-group" id="billing">
+    <h2>Billing, Account &amp; Cancellations</h2>
+    <details class="faq-item"><summary>How am I billed?</summary><div class="faq-a">
+      <p>Paid memberships renew automatically at the end of each billing period (monthly, or once a year for the Annual Membership) and are charged to the payment method on file until you cancel. The price, billing frequency and renewal terms are shown at checkout before you buy, and your membership renews at that price unless we tell you about a price change in advance. Payments are handled by our third-party payment processor; we never store your full card or bank numbers. The free membership has no billing at all.</p>
+    </div></details>
+    <details class="faq-item"><summary>Can I cancel anytime?</summary><div class="faq-a">
+      <p>Yes. You (or your parent or guardian) can cancel online at any time through your account, or by emailing <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a>. Cancel before your next billing date to avoid being charged for the next period. You'll get a confirmation email when your cancellation is processed; if you don't, contact us. After you cancel, you keep full access until the end of the period you've already paid for.</p>
+      <p>To cancel the free membership or have your account deleted, just email <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a>.</p>
+    </div></details>
+    <details class="faq-item"><summary>Do you offer refunds?</summary><div class="faq-a">
+      <p>Because our products, memberships and coaching are digital, all sales are final once access has been granted. We don't refund the most recent billing period, partial months, forgotten or late cancellations, or unused benefits.</p>
+      <p>There are two exceptions:</p>
+      <ul>
+        <li><strong>If we cancel:</strong> if we cancel a paid session, program or service and can't reasonably reschedule, you'll get a full refund or can put the payment toward something else.</li>
+        <li><strong>Billing errors and access problems:</strong> if you were charged twice, charged the wrong amount, or paid for a digital product and never got access, email <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a> within 14 days of the charge and we'll fix it or refund the incorrect charge.</li>
+      </ul>
+      <p>See our Refund &amp; Cancellation Policy for full details.</p>
+    </div></details>
+    <details class="faq-item"><summary>Can I reschedule a coaching session?</summary><div class="faq-a">
+      <p>Yes. Contact us at least 24 hours before your session. Sessions missed without notice may count as used and are non-refundable.</p>
+    </div></details>
+    <details class="faq-item"><summary>I have a problem with a charge. What should I do?</summary><div class="faq-a">
+      <p>Email <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a> first so we can help. Filing a chargeback or payment dispute for a purchase that was delivered as described may lead to your account and purchased content being suspended while the dispute is reviewed.</p>
+    </div></details>
+    <details class="faq-item"><summary>I forgot my password. What do I do?</summary><div class="faq-a">
+      <p>Use the "Forgot password" link on the login page to reset it. If you still can't get in, email <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a>.</p>
+    </div></details>
+    <details class="faq-item"><summary>Is my information safe?</summary><div class="faq-a">
+      <p>Yes. We never sell your personal information. We use it to run your account, deliver what you buy, communicate with you and improve our services, and we share it only with service providers who help run our business, when the law requires it, or with your permission. Our site uses secure (HTTPS) connections, and we limit who can see your information. Every promotional email has an unsubscribe link, and you can reply STOP to any text.</p>
+      <p>You can ask us to see, correct or delete your information at any time by emailing <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a>. Parents and guardians can do the same for their child's information. See our Privacy Policy for full details.</p>
+    </div></details>
+    <details class="faq-item"><summary>Do you collect information from children?</summary><div class="faq-a">
+      <p>Our website is not directed to children under 13. A parent or guardian must create the account, make the purchase, or enter a giveaway for a child under 13. Users ages 13 to 17 need a parent's or guardian's consent, and a parent or guardian must approve any purchase or paid membership.</p>
+    </div></details>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="faq-group" id="contact">
+    <h2>Contact Us</h2>
+    <details class="faq-item" open><summary>How can I reach MPL Pursuits?</summary><div class="faq-a">
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:info@mplpursuits.com">info@mplpursuits.com</a></li>
+        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/mpl.pursuits/" target="_blank" rel="noopener">@mpl.pursuits</a></li>
+        <li><strong>Facebook:</strong> MPL Pursuits LLC</li>
+        <li><strong>Mail:</strong> 5473 Blair Rd Ste 100 PMB 522609, Dallas, TX 75231-4227</li>
+      </ul>
+    </div></details>
+    <details class="faq-item"><summary>How quickly will you respond?</summary><div class="faq-a">
+      <p>We reply to most emails within 2&ndash;3 business days.</p>
+    </div></details>
+  </div>
+
+  <div class="faq-contact">
+    <p>Still have a question?</p>
+    <a href="mailto:info@mplpursuits.com" class="btn-orange">Email Us</a>
+  </div>
+
+</div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><span class="footer-brand">MPL Pursuits</span><p class="footer-tagline">Premium coaching for athletes.<br>Train smarter. Compete harder.<br>Find your college with confidence.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="coaching.html">Coaching</a><a href="college-route.html">College Route</a><a href="shop.html">Shop</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Contact Us</a><a href="faq.html">FAQ</a><a href="#">Privacy Policy</a></div>
+    <div class="footer-col"><h4>Follow</h4><a href="https://www.instagram.com/mary__profit/" target="_blank">Instagram @mary__profit</a><a href="https://www.tiktok.com/@mary.profit" target="_blank">TikTok @mary.profit</a></div>
+  </div>
+  <div class="footer-copy"><p>&copy; 2026 MPL Pursuits LLC. All rights reserved.</p><p style="font-size:11px;color:#8d8a9c">Built for athletes who want more.</p></div>
+</footer>
+<script>document.getElementById('mobileToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open')});</script>
+<script type="module">
+  import { initPage } from './js/auth.js';
+  initPage({ gate: 'core' });
+</script>
+</body>
+</html>
